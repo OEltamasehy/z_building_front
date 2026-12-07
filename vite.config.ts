@@ -18,17 +18,10 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      // Vendor code in its own long-cached chunks; antd alone is ~1 MB minified.
-      chunkSizeWarningLimit: 1200,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            react: ['react', 'react-dom', 'react-router-dom'],
-            antd: ['antd'],
-            data: ['@tanstack/react-query', 'axios', 'dayjs', 'sonner'],
-          },
-        },
-      },
+      // One bundle, like reply24-admin. Don't split React into a manual chunk: the CommonJS
+      // interop between react / react-dom chunks evaluates out of order and the app renders a
+      // blank page ("reading '__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED'").
+      chunkSizeWarningLimit: 1800,
     },
     server: {
       port: 5191,
