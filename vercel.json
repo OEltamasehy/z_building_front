@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://z-building-backend.vercel.app/api/:path*" },
+    { "source": "/api/(.*)", "destination": "https://z-building-backend.vercel.app/api/$1" },
     { "source": "/((?!assets/|logo\\.svg).*)", "destination": "/index.html" }
   ],
   "headers": [
