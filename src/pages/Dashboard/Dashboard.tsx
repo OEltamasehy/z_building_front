@@ -106,20 +106,21 @@ const Dashboard: React.FC = () => {
     <div className="admin-page">
       {/* ── Banner ── */}
       <section className="z-hero">
-        <div>
+        <div className="z-hero__media" aria-hidden="true" />
+        <div className="z-hero__body">
           <span className="z-hero__eyebrow">
             <FiCalendar size={13} /> {todayLabel}
           </span>
           <h1 className="z-hero__title">{t('dashboard.greeting', { name: displayName })}</h1>
           <p className="z-hero__subtitle">{t('dashboard.subtitle')}</p>
-        </div>
-        <div className="z-hero__actions">
-          <Button className="z-btn-accent" icon={<FiUserPlus />} onClick={() => navigate('/users')}>
-            {t('dashboard.quick.users')}
-          </Button>
-          <Button className="z-btn-glass" icon={<FiBell />} onClick={() => navigate('/broadcasts')}>
-            {t('dashboard.quick.announce')}
-          </Button>
+          <div className="z-hero__actions">
+            <Button type="primary" size="large" icon={<FiUserPlus />} onClick={() => navigate('/users')}>
+              {t('dashboard.quick.users')}
+            </Button>
+            <Button size="large" icon={<FiBell />} onClick={() => navigate('/broadcasts')}>
+              {t('dashboard.quick.announce')}
+            </Button>
+          </div>
         </div>
       </section>
 

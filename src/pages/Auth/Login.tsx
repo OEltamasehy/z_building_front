@@ -4,9 +4,10 @@ import { FiUser, FiLock, FiShield, FiGlobe, FiMoon, FiSun, FiUsers, FiFlag, FiAc
 import { useLogin } from '@/hooks/useAuth';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useThemeMode } from '@/hooks/useThemeMode';
-import { ZLogo, ZMark } from '@/components/brand/ZMark';
+import { ZLogo } from '@/components/brand/ZMark';
+import { BrandBackdrop } from '@/components/brand/BrandBackdrop';
 
-/** Sign-in, in the app's language: Z mark, filled fields, pill button; the brand panel mirrors the app's welcome screen. */
+/** Sign-in, in the app's language: the Z lockup, filled fields, pill button; the brand panel is the app's splash. */
 const Login: React.FC = () => {
   const login = useLogin();
   const { t, language, setLanguage } = useTranslation();
@@ -32,7 +33,7 @@ const Login: React.FC = () => {
         </div>
 
         <div className="z-login__form">
-          <ZMark size={64} />
+          <ZLogo size={56} caption={t('common.adminCaption')} />
           <h1 className="z-login__title">{t('login.welcome')}</h1>
           <p className="z-login__subtitle">{t('login.subtitle')}</p>
 
@@ -55,15 +56,15 @@ const Login: React.FC = () => {
       </div>
 
       <aside className="z-login__brand">
+        <BrandBackdrop className="z-login__backdrop" />
         <div className="z-login__brand-top">
-          <ZLogo size={40} onDark caption={t('common.adminCaption')} />
           <span className="z-login__eyebrow">
             <FiShield size={13} /> {t('login.brandEyebrow')}
           </span>
         </div>
 
         <div className="z-login__headline">
-          <div className="z-login__accent-line" />
+          <ZLogo size={132} stacked onDark />
           <h2>
             {t('login.brandTitle1')} <em>{t('login.brandTitleAccent')}</em>
             <br />
@@ -75,7 +76,7 @@ const Login: React.FC = () => {
         <div className="z-login__tiles">
           {tiles.map((tile) => (
             <div className="z-login__tile" key={tile.title}>
-              {tile.icon}
+              <span className="z-login__tile-icon">{tile.icon}</span>
               <div className="z-login__tile-title">{tile.title}</div>
               <div className="z-login__tile-text">{tile.text}</div>
             </div>

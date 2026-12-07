@@ -1,19 +1,29 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    Z Admin design system — built on the Z app's visual language
-   (z_building_mobile lib/core/theme.dart): white cards with 20px corners on a
-   soft green-grey canvas, deep construction green for primary actions and the
-   active state, the red Z mark, orange for highlights, pastel icon tiles,
-   pill-shaped chips and filled inputs, IBM Plex Sans Arabic.
+   (z_building_mobile lib/core/theme.dart): white cards with 18px corners and a
+   soft shadow on a neutral grey canvas, the striped green Z (#43DE79), #0B9444
+   for actions and the active state, soft-green icon tiles, grey pill chips that
+   turn solid green when selected, filled inputs, IBM Plex Sans Arabic.
    Tokens live in index.css (--z-*). Logical properties keep RTL and LTR right.
    ───────────────────────────────────────────────────────────────────────────── */
 
 /* ── Logo ─────────────────────────────────────────────────────────────────── */
-.z-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.z-logo__text { display: flex; flex-direction: column; line-height: 1.05; }
-.z-logo__word { font-weight: 700; color: var(--z-text); letter-spacing: -0.01em; }
-.z-logo__caption { font-size: 11.5px; font-weight: 600; color: var(--z-muted); margin-top: 3px; }
-.z-logo--on-dark .z-logo__word { color: #fff; }
-.z-logo--on-dark .z-logo__caption { color: rgba(255, 255, 255, 0.75); }
+/* The app's ZLogo: mark | divider | "BUILDING / CONNECTIONS"; always left-to-right. */
+.z-logo { display: inline-flex; align-items: center; text-decoration: none; color: var(--z-primary-deep); }
+.z-logo__divider { width: 2px; border-radius: 2px; background: currentColor; flex-shrink: 0; }
+.z-logo__text { display: flex; flex-direction: column; line-height: 1.08; font-family: 'IBM Plex Sans', var(--font-sans); }
+.z-logo__word { font-weight: 700; letter-spacing: 0.04em; color: currentColor; white-space: nowrap; }
+.z-logo__caption {
+  margin-top: 5px; font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; line-height: 1.2;
+  color: var(--z-primary); white-space: nowrap;
+}
+.z-logo--stacked { flex-direction: column; }
+.z-logo__tagline {
+  display: flex; flex-direction: column; align-items: center; line-height: 1.3; font-weight: 500;
+  font-family: 'IBM Plex Sans', var(--font-sans); color: currentColor;
+}
+.z-logo--on-dark { color: #fff; }
+.z-logo--on-dark .z-logo__caption { color: rgba(255, 255, 255, 0.78); }
 
 /* ── App shell ────────────────────────────────────────────────────────────── */
 .z-shell { min-height: 100vh; background: var(--z-bg); }
@@ -31,12 +41,12 @@
 
 .z-sidebar__brand {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  height: 72px; padding: 0 20px; flex-shrink: 0;
+  height: 76px; padding: 0 22px; flex-shrink: 0; border-bottom: 1px solid var(--z-border);
 }
 .z-sidebar__brand--collapsed { justify-content: center; padding: 0; }
 .z-sidebar__brand a { display: inline-flex; text-decoration: none; }
 
-.z-sidebar__nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 4px 12px 16px; scrollbar-width: thin; }
+.z-sidebar__nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 12px 16px; scrollbar-width: thin; }
 .z-sidebar__nav::-webkit-scrollbar { width: 6px; }
 .z-sidebar__nav::-webkit-scrollbar-thumb { background: var(--z-border-strong); border-radius: 99px; }
 
@@ -53,11 +63,21 @@
 .z-menu.ant-menu .ant-menu-item .ant-menu-item-icon { font-size: 18px; color: var(--z-faint); transition: color 0.15s ease; }
 .z-menu.ant-menu .ant-menu-item:hover { background: var(--z-surface-alt) !important; color: var(--z-text) !important; }
 .z-menu.ant-menu .ant-menu-item:hover .ant-menu-item-icon { color: var(--z-text); }
+/* Active page: like the app's bottom bar — green and bold, on a soft green pill with a brand bar at the start edge. */
 .z-menu.ant-menu .ant-menu-item-selected,
 .z-menu.ant-menu .ant-menu-item-selected:hover {
-  background: var(--z-primary) !important; color: #fff !important; font-weight: 600; box-shadow: var(--z-shadow-primary);
+  position: relative; background: var(--z-primary-soft) !important; color: var(--z-primary-dark) !important; font-weight: 700;
 }
-.z-menu.ant-menu .ant-menu-item-selected .ant-menu-item-icon { color: #fff !important; }
+.z-menu.ant-menu .ant-menu-item-selected::before {
+  content: ''; position: absolute; inset-inline-start: 0; top: 9px; bottom: 9px; width: 4px;
+  border-radius: 0 4px 4px 0; background: var(--z-primary);
+}
+[dir='rtl'] .z-menu.ant-menu .ant-menu-item-selected::before { border-radius: 4px 0 0 4px; }
+.z-menu.ant-menu .ant-menu-item-selected .ant-menu-item-icon { color: var(--z-primary) !important; }
+.dark .z-menu.ant-menu .ant-menu-item-selected,
+.dark .z-menu.ant-menu .ant-menu-item-selected:hover,
+.dark .z-menu.ant-menu .ant-menu-item-selected .ant-menu-item-icon { color: var(--z-brand) !important; }
+.dark .z-menu.ant-menu .ant-menu-item-selected::before { background: var(--z-brand); }
 /* Collapsed rail: icon-only items, centred; the hidden title must not take space. */
 .z-sidebar--collapsed .z-sidebar__nav { padding-inline: 10px; }
 .z-menu.ant-menu-inline-collapsed { width: 100% !important; }
@@ -76,7 +96,7 @@
   background: var(--z-red); color: #fff;
 }
 .z-nav-badge--amber { background: var(--z-accent); }
-.ant-menu-item-selected .z-nav-badge { background: #fff; color: var(--z-primary); }
+.ant-menu-item-selected .z-nav-badge--amber { background: var(--z-accent); }
 
 .z-sidebar__footer { padding: 12px; border-top: 1px solid var(--z-border); flex-shrink: 0; }
 .z-user-card {
@@ -93,7 +113,7 @@
 .z-main { min-width: 0; }
 
 .z-header {
-  position: sticky; top: 0; z-index: 15; height: 72px; padding: 0 28px;
+  position: sticky; top: 0; z-index: 15; height: 76px; padding: 0 28px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   background: color-mix(in srgb, var(--z-surface) 88%, transparent);
   backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
@@ -187,14 +207,14 @@
 
 .z-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
 .z-stat {
-  background: var(--z-surface); border: 1px solid var(--z-border); border-radius: var(--z-radius-lg);
-  padding: 16px 18px; box-shadow: var(--z-shadow-xs);
+  background: var(--z-surface); border: 1px solid var(--z-border-soft); border-radius: var(--z-radius-lg);
+  padding: 16px 18px; box-shadow: var(--z-shadow-sm);
 }
 .z-stat__value { font-size: 24px; font-weight: 700; color: var(--z-text); line-height: 1.2; }
 .z-stat__label { font-size: 13px; color: var(--z-muted); margin-top: 2px; }
 
 .admin-card, .admin-section-card {
-  background: var(--z-surface); border: 1px solid var(--z-border); border-radius: var(--z-radius-lg);
+  background: var(--z-surface); border: 1px solid var(--z-border-soft); border-radius: var(--z-radius-lg);
   box-shadow: var(--z-shadow-sm); overflow: hidden;
 }
 .admin-section-header {
@@ -205,7 +225,7 @@
   margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--z-text);
 }
 .admin-section-header h3 svg { color: var(--z-primary); }
-.admin-section-header__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--z-accent); box-shadow: 0 0 0 4px var(--z-accent-soft); }
+.admin-section-header__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--z-brand); box-shadow: 0 0 0 4px var(--z-primary-soft); }
 
 .admin-toolbar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -213,17 +233,17 @@
 }
 .admin-toolbar__left, .admin-toolbar__right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-/* Filter chips — the app's pill chips; the active one is solid green. */
+/* Filter chips — the app's FilterChipZ: grey pills, the selected one solid green with a soft shadow. */
 .admin-pill {
-  height: 36px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--z-border); cursor: pointer;
-  background: var(--z-surface); color: var(--z-text); font: 600 13.5px var(--font-sans);
+  height: 38px; padding: 0 16px; border-radius: 99px; border: 1px solid transparent; cursor: pointer;
+  background: var(--z-surface-alt); color: var(--z-text); font: 600 13.5px var(--font-sans);
   display: inline-flex; align-items: center; gap: 8px; transition: all 0.15s ease;
 }
-.admin-pill:hover { border-color: var(--z-primary); color: var(--z-primary); }
+.admin-pill:hover { background: var(--z-primary-soft); color: var(--z-primary-dark); }
 .admin-pill--active, .admin-pill--active:hover { background: var(--z-primary); border-color: var(--z-primary); color: #fff; box-shadow: var(--z-shadow-primary); }
 .admin-pill__badge {
   min-width: 22px; height: 20px; padding: 0 7px; border-radius: 99px; font-size: 11.5px; font-weight: 700;
-  display: inline-flex; align-items: center; justify-content: center; background: var(--z-surface-alt); color: var(--z-muted);
+  display: inline-flex; align-items: center; justify-content: center; background: var(--z-surface); color: var(--z-muted);
 }
 .admin-pill--active .admin-pill__badge { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
@@ -260,37 +280,39 @@
 .z-cell__sub { font-size: 12.5px; color: var(--z-muted); }
 
 /* ── Dashboard ────────────────────────────────────────────────────────────── */
+/* The app's home hero: mint gradient card, the construction-network photo fading in from the end side. */
 .z-hero {
-  position: relative; overflow: hidden; border-radius: 24px; padding: 30px 32px; color: #fff;
-  background: var(--z-hero-overlay), url('/brand/site.jpg') center / cover no-repeat;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  min-height: 176px; box-shadow: var(--z-shadow-sm);
+  position: relative; overflow: hidden; border-radius: 22px; padding: 30px 34px;
+  background: var(--z-hero-bg); border: 1px solid var(--z-border-soft); box-shadow: var(--z-shadow-sm);
+  display: flex; align-items: center; min-height: 210px;
 }
-[dir='rtl'] .z-hero { background: linear-gradient(260deg, rgba(7, 80, 45, 0.96) 0%, rgba(12, 107, 62, 0.86) 45%, rgba(12, 107, 62, 0.45) 100%), url('/brand/site.jpg') center / cover no-repeat; }
-.dark[dir='rtl'] .z-hero, .dark .z-hero { background: var(--z-hero-overlay), url('/brand/site.jpg') center / cover no-repeat; }
+.z-hero__media {
+  position: absolute; inset-block: 0; inset-inline-end: 0; width: min(48%, 560px);
+  background: url('/brand/hero_build.png') center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to left, #000 50%, rgba(0, 0, 0, 0.8) 70%, transparent);
+  mask-image: linear-gradient(to left, #000 50%, rgba(0, 0, 0, 0.8) 70%, transparent);
+}
+[dir='rtl'] .z-hero__media {
+  -webkit-mask-image: linear-gradient(to right, #000 50%, rgba(0, 0, 0, 0.8) 70%, transparent);
+  mask-image: linear-gradient(to right, #000 50%, rgba(0, 0, 0, 0.8) 70%, transparent);
+}
+.z-hero__body { position: relative; z-index: 1; max-width: min(560px, 58%); }
+@media (max-width: 760px) { .z-hero__media { opacity: 0.25; width: 100%; } .z-hero__body { max-width: none; } }
 .z-hero__eyebrow {
   display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
-  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--z-surface) 72%, transparent); color: var(--z-primary-dark);
+  border: 1px solid color-mix(in srgb, var(--z-primary) 16%, transparent);
 }
-.z-hero__title { margin: 14px 0 4px; font-size: 28px; font-weight: 700; line-height: 1.25; }
-.z-hero__title em { font-style: normal; color: #FFB566; }
-.z-hero__subtitle { margin: 0; font-size: 14.5px; color: rgba(255, 255, 255, 0.82); }
-.z-hero__actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.z-btn-accent.ant-btn {
-  background: var(--z-accent) !important; border-color: var(--z-accent) !important; color: #fff !important;
-  box-shadow: 0 8px 20px -8px rgba(240, 138, 28, 0.7);
-}
-.z-btn-accent.ant-btn:hover { filter: brightness(1.06); }
-.z-btn-glass.ant-btn {
-  background: rgba(255, 255, 255, 0.14) !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; color: #fff !important;
-}
-.z-btn-glass.ant-btn:hover { background: rgba(255, 255, 255, 0.24) !important; }
+.dark .z-hero__eyebrow { color: var(--z-brand); }
+.z-hero__title { margin: 14px 0 6px; font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--z-hero-title); }
+.z-hero__subtitle { margin: 0; font-size: 14.5px; font-weight: 500; color: var(--z-muted); }
+.z-hero__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 
 .z-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1200px) { .z-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .z-kpi-grid { grid-template-columns: 1fr; } }
 .z-kpi {
-  position: relative; background: var(--z-surface); border: 1px solid var(--z-border); border-radius: var(--z-radius-lg);
+  position: relative; background: var(--z-surface); border: 1px solid var(--z-border-soft); border-radius: var(--z-radius-lg);
   padding: 18px 20px; box-shadow: var(--z-shadow-sm); cursor: pointer; overflow: hidden;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
@@ -345,41 +367,42 @@
 .z-login__form-side { position: relative; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
 .z-login__lang { position: absolute; top: 24px; inset-inline-end: 24px; display: flex; gap: 8px; }
 .z-login__form { width: 100%; max-width: 400px; }
-.z-login__title { margin: 28px 0 6px; font-size: 30px; font-weight: 700; color: var(--z-text); line-height: 1.25; }
+.z-login__title { margin: 34px 0 6px; font-size: 30px; font-weight: 700; color: var(--z-text); line-height: 1.25; }
 .z-login__subtitle { margin: 0 0 30px; font-size: 15px; color: var(--z-muted); }
 .z-login__form .ant-form-item-label > label { font-weight: 600; color: var(--z-text); }
-.z-login__form .ant-input-affix-wrapper { height: 54px; border-radius: var(--z-radius-md); background: var(--z-surface-alt); }
-.z-login__form .ant-input-affix-wrapper-focused { background: var(--z-surface); }
+.z-login__form .ant-input-affix-wrapper { height: 54px; border-radius: var(--z-radius-md); background: var(--z-surface-alt); border-color: transparent; }
+.z-login__form .ant-input-affix-wrapper-focused { background: var(--z-surface); border-color: var(--z-primary); }
 .z-login__form .ant-input-affix-wrapper .ant-input { background: transparent; }
 .z-login__submit.ant-btn { height: 54px; border-radius: 99px; font-size: 16px; font-weight: 700; margin-top: 8px; box-shadow: var(--z-shadow-primary); }
 .z-login__note { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 26px; font-size: 13px; color: var(--z-muted); }
+
+/* The brand panel is the app's splash: green backdrop with towers and a network, the stacked Z lockup. */
 .z-login__brand {
-  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-  padding: 44px; margin: 16px; border-radius: 28px; color: #fff;
-  background: linear-gradient(160deg, rgba(7, 80, 45, 0.97) 0%, rgba(12, 107, 62, 0.9) 50%, rgba(7, 80, 45, 0.82) 100%), url('/brand/site.jpg') center / cover no-repeat;
+  position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 28px; padding: 40px 44px; margin: 16px; border-radius: 28px; color: #fff; background: #0F7A45;
 }
-.z-login__brand::after {
-  content: ''; position: absolute; inset-inline-start: -80px; bottom: -80px; width: 280px; height: 280px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(240, 138, 28, 0.35), transparent 70%); pointer-events: none;
-}
-.z-login__brand-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
-.z-login__headline { position: relative; z-index: 1; }
-.z-login__headline h2 { margin: 18px 0 10px; font-size: 38px; font-weight: 700; line-height: 1.25; }
-.z-login__headline h2 em { font-style: normal; color: #FFB566; }
-.z-login__headline p { margin: 0; font-size: 16px; color: rgba(255, 255, 255, 0.82); max-width: 520px; line-height: 1.7; }
-.z-login__accent-line { width: 72px; height: 4px; border-radius: 4px; background: var(--z-accent); }
-.z-login__tiles { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.z-login__tile {
-  padding: 16px; border-radius: var(--z-radius-lg); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-}
-.z-login__tile svg { font-size: 22px; color: #FFB566; }
-.z-login__tile-title { margin-top: 10px; font-weight: 700; font-size: 14.5px; }
-.z-login__tile-text { margin-top: 2px; font-size: 12.5px; color: rgba(255, 255, 255, 0.75); line-height: 1.5; }
+.z-login__backdrop { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.z-login__brand-top { display: flex; justify-content: flex-end; }
 .z-login__eyebrow {
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
-  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(6px);
 }
+.z-login__headline { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.z-login__headline h2 { margin: 34px 0 10px; font-size: 32px; font-weight: 700; line-height: 1.3; }
+.z-login__headline h2 em { font-style: normal; color: #8EF0B2; }
+.z-login__headline p { margin: 0; font-size: 15.5px; color: rgba(255, 255, 255, 0.8); max-width: 500px; line-height: 1.7; }
+.z-login__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.z-login__tile {
+  padding: 16px; border-radius: var(--z-radius-lg); background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.z-login__tile-icon {
+  width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(67, 222, 121, 0.18); color: #8EF0B2; font-size: 18px;
+}
+.z-login__tile-title { margin-top: 12px; font-weight: 700; font-size: 14.5px; }
+.z-login__tile-text { margin-top: 2px; font-size: 12.5px; color: rgba(255, 255, 255, 0.75); line-height: 1.5; }
+@media (max-height: 760px) { .z-login__headline h2 { margin-top: 20px; font-size: 26px; } .z-login__tiles { display: none; } }
 
 /* ── Ant Design surfaces ──────────────────────────────────────────────────── */
 .admin-card .ant-table-wrapper .ant-table,
@@ -433,8 +456,8 @@
 .z-attention-link { cursor: pointer; }
 
 /* Charts (TimeSeriesChart) */
-:root { --z-chart-1: #0C6B3E; --z-chart-2: #F08A1C; --z-chart-3: #2563EB; --z-chart-4: #D7262F; }
-.dark { --z-chart-1: #2FBF71; --z-chart-2: #F5A24A; --z-chart-3: #6B93F6; --z-chart-4: #F04A52; }
+:root { --z-chart-1: #0B9444; --z-chart-2: #F08A1C; --z-chart-3: #2563EB; --z-chart-4: #E5323B; }
+.dark { --z-chart-1: #2FB96A; --z-chart-2: #F5A24A; --z-chart-3: #6B93F6; --z-chart-4: #F05A61; }
 .rs-chart { position: relative; }
 .rs-chart__legend { display: flex; gap: 18px; flex-wrap: wrap; padding: 0 0 12px 52px; font-size: 12.5px; color: var(--z-muted); font-weight: 500; }
 .rs-chart__legend-item { display: inline-flex; align-items: center; gap: 7px; }

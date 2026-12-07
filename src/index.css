@@ -3,53 +3,57 @@
 @tailwind utilities;
 
 /*
- * Z design tokens — the values of z_building_mobile lib/core/theme.dart (ZColors / ZRadius),
- * so the dashboard and the app read as one product. Tailwind reads the HSL triplets;
- * plain CSS (styles/theme.css) reads the flat --z-* variables.
+ * Z design tokens — the values of z_building_mobile lib/core/theme.dart (ZColors / ZRadius / zShadow),
+ * so the dashboard and the app read as one product: neutral grey canvas, white cards, the brand green
+ * #43DE79 for the striped Z, #0B9444 for actions. Tailwind reads the HSL triplets; plain CSS
+ * (styles/theme.css) reads the flat --z-* variables.
  */
 @layer base {
   :root {
     --font-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
 
-    --background: 150 10% 96%;      /* ZColors.bg #F4F6F5 */
-    --foreground: 152 25% 10%;      /* ZColors.text #14211B */
+    --background: 220 20% 97%;      /* ZColors.bg #F6F7F9 */
+    --foreground: 150 13% 9%;       /* ZColors.text #141A17 */
     --card: 0 0% 100%;
-    --card-foreground: 152 25% 10%;
-    --primary: 152 80% 23%;         /* ZColors.primary #0C6B3E */
+    --card-foreground: 150 13% 9%;
+    --primary: 145 86% 31%;         /* ZColors.primary #0B9444 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 140 11% 95%;       /* ZColors.surfaceAlt #F0F3F1 */
-    --secondary-foreground: 152 25% 10%;
-    --muted: 140 11% 95%;
-    --muted-foreground: 150 7% 43%; /* ZColors.textMuted #66766E */
-    --accent: 145 32% 93%;          /* ZColors.primarySoft #E6F2EB */
-    --accent-foreground: 151 84% 17%;
-    --destructive: 357 70% 50%;     /* ZColors.brandRed #D7262F */
+    --secondary: 225 18% 96%;       /* ZColors.surfaceAlt #F2F3F6 */
+    --secondary-foreground: 150 13% 9%;
+    --muted: 225 18% 96%;
+    --muted-foreground: 147 4% 43%; /* ZColors.textMuted #68716C */
+    --accent: 142 44% 93%;          /* ZColors.primarySoft #E5F5EB */
+    --accent-foreground: 145 89% 25%;
+    --destructive: 357 77% 55%;     /* ZColors.brandRed #E5323B */
     --destructive-foreground: 0 0% 100%;
-    --success: 152 67% 37%;
+    --success: 142 76% 36%;         /* ZColors.success #16A34A */
     --success-foreground: 0 0% 100%;
     --warning: 31 88% 53%;          /* ZColors.accent #F08A1C */
     --warning-foreground: 0 0% 100%;
-    --border: 144 10% 90%;          /* ZColors.border #E3E8E5 */
-    --input: 144 10% 90%;
-    --ring: 152 80% 23%;
+    --border: 214 17% 92%;          /* ZColors.border #E7EAEE */
+    --input: 214 17% 92%;
+    --ring: 145 86% 31%;
     --radius: 0.875rem;             /* ZRadius.md 14 */
 
-    --z-bg: #F4F6F5;
+    --z-bg: #F6F7F9;
     --z-surface: #FFFFFF;
-    --z-surface-alt: #F0F3F1;
-    --z-surface-sunken: #F7F9F8;
-    --z-border: #E3E8E5;
-    --z-border-strong: #D3DBD6;
-    --z-text: #14211B;
-    --z-muted: #66766E;
-    --z-faint: #9AA7A0;
+    --z-surface-alt: #F2F3F6;
+    --z-surface-sunken: #F8F9FA;
+    --z-border: #E7EAEE;
+    --z-border-soft: #EEF0F3;
+    --z-border-strong: #D6DBE1;
+    --z-text: #141A17;
+    --z-muted: #68716C;
+    --z-faint: #9BA39F;
 
-    --z-primary: #0C6B3E;
-    --z-primary-dark: #07502D;
-    --z-primary-soft: #E6F2EB;
+    --z-brand: #43DE79;
+    --z-primary: #0B9444;
+    --z-primary-dark: #077A36;
+    --z-primary-deep: #05472A;
+    --z-primary-soft: #E5F5EB;
     --z-accent: #F08A1C;
     --z-accent-soft: #FDF0E1;
-    --z-red: #D7262F;
+    --z-red: #E5323B;
     --z-red-soft: #FDECEC;
     --z-blue: #2563EB;
     --z-blue-soft: #EAF1FE;
@@ -60,16 +64,16 @@
     --z-teal: #0D9488;
     --z-teal-soft: #E6F6F4;
     --z-verified: #1D8CF0;
-    --z-mark-tick: #111111;
 
     --z-radius-sm: 10px;
     --z-radius-md: 14px;
-    --z-radius-lg: 20px;
-    --z-shadow-xs: 0 1px 2px rgba(20, 33, 27, 0.04);
-    --z-shadow-sm: 0 1px 2px rgba(20, 33, 27, 0.04), 0 4px 14px rgba(20, 33, 27, 0.05);
-    --z-shadow-md: 0 12px 32px -6px rgba(20, 33, 27, 0.16);
-    --z-shadow-primary: 0 8px 20px -8px rgba(12, 107, 62, 0.55);
-    --z-hero-overlay: linear-gradient(100deg, rgba(7, 80, 45, 0.96) 0%, rgba(12, 107, 62, 0.86) 45%, rgba(12, 107, 62, 0.45) 100%);
+    --z-radius-lg: 18px;
+    --z-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+    --z-shadow-sm: 0 3px 12px rgba(16, 24, 40, 0.05);  /* zShadow */
+    --z-shadow-md: 0 14px 36px -8px rgba(16, 24, 40, 0.16);
+    --z-shadow-primary: 0 6px 16px -6px rgba(11, 148, 68, 0.5);
+    --z-hero-bg: linear-gradient(120deg, #DDF3E5 0%, #EFF8F3 50%, #E4F1F7 100%);
+    --z-hero-title: #0B4A2A;
 
     /* Older names still read by the shared chart component. */
     --admin-surface: var(--z-surface);
@@ -82,40 +86,43 @@
   }
 
   .dark {
-    --background: 150 26% 6%;
-    --foreground: 150 18% 92%;
-    --card: 152 24% 9%;
-    --card-foreground: 150 18% 92%;
-    --primary: 147 60% 47%;
-    --primary-foreground: 150 30% 6%;
-    --secondary: 150 21% 12%;
-    --secondary-foreground: 150 18% 92%;
-    --muted: 150 21% 12%;
-    --muted-foreground: 150 9% 59%;
-    --accent: 150 30% 14%;
-    --accent-foreground: 147 60% 70%;
-    --destructive: 357 85% 62%;
-    --border: 150 19% 17%;
-    --input: 150 19% 17%;
-    --ring: 147 60% 47%;
+    --background: 165 13% 6%;
+    --foreground: 150 15% 92%;
+    --card: 160 13% 9%;
+    --card-foreground: 150 15% 92%;
+    --primary: 146 66% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 165 13% 12%;
+    --secondary-foreground: 150 15% 92%;
+    --muted: 165 13% 12%;
+    --muted-foreground: 152 7% 61%;
+    --accent: 146 40% 14%;
+    --accent-foreground: 141 70% 57%;
+    --destructive: 357 83% 65%;
+    --border: 160 11% 16%;
+    --input: 160 11% 16%;
+    --ring: 146 66% 40%;
 
-    --z-bg: #0B1310;
-    --z-surface: #111C17;
-    --z-surface-alt: #16231D;
-    --z-surface-sunken: #0E1814;
-    --z-border: #22332B;
-    --z-border-strong: #2E4238;
-    --z-text: #E7EFEB;
-    --z-muted: #93A69C;
-    --z-faint: #6E8278;
+    --z-bg: #0D1110;
+    --z-surface: #141A18;
+    --z-surface-alt: #1A2220;
+    --z-surface-sunken: #111715;
+    --z-border: #252E2B;
+    --z-border-soft: #212A27;
+    --z-border-strong: #33403B;
+    --z-text: #E8EEEB;
+    --z-muted: #95A29C;
+    --z-faint: #6C7973;
 
-    --z-primary: #2FBF71;
-    --z-primary-dark: #23A05D;
-    --z-primary-soft: rgba(47, 191, 113, 0.14);
+    --z-brand: #43DE79;
+    --z-primary: #22A85D;
+    --z-primary-dark: #1B8E4D;
+    --z-primary-deep: #43DE79;
+    --z-primary-soft: rgba(67, 222, 121, 0.13);
     --z-accent: #F5A24A;
     --z-accent-soft: rgba(245, 162, 74, 0.14);
-    --z-red: #F04A52;
-    --z-red-soft: rgba(240, 74, 82, 0.15);
+    --z-red: #F05A61;
+    --z-red-soft: rgba(240, 90, 97, 0.15);
     --z-blue: #6B93F6;
     --z-blue-soft: rgba(107, 147, 246, 0.15);
     --z-amber: #F5B544;
@@ -124,13 +131,13 @@
     --z-purple-soft: rgba(167, 139, 250, 0.15);
     --z-teal: #2DD4BF;
     --z-teal-soft: rgba(45, 212, 191, 0.14);
-    --z-mark-tick: #F4F6F5;
 
     --z-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
     --z-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
     --z-shadow-md: 0 14px 36px -6px rgba(0, 0, 0, 0.6);
-    --z-shadow-primary: 0 8px 20px -8px rgba(47, 191, 113, 0.5);
-    --z-hero-overlay: linear-gradient(100deg, rgba(5, 32, 20, 0.97) 0%, rgba(7, 60, 36, 0.9) 45%, rgba(7, 60, 36, 0.55) 100%);
+    --z-shadow-primary: 0 6px 16px -6px rgba(34, 168, 93, 0.5);
+    --z-hero-bg: linear-gradient(120deg, #0F2A1D 0%, #12241C 50%, #11202A 100%);
+    --z-hero-title: #E8EEEB;
   }
 
   * {

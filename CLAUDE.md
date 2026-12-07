@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Z Admin: the super admin dashboard of the Z platform (React 18 + Vite + TypeScript + Ant Design 6), on the
-reply24-admin stack, with a design system taken from the Z app (`src/styles/theme.css`, tokens `--z-*` in `src/index.css`). Read `README.md` first. Its only backend is `z_building_backend`'s
+reply24-admin stack, with a design system taken from the Z app (`src/styles/theme.css`, tokens `--z-*` in `src/index.css`; logo in `src/components/brand/`). Read `README.md` first. Its only backend is `z_building_backend`'s
 `/api/v1/admin/` (`backoffice/` there); the shapes are in `src/types.ts`, mirroring `backoffice/serializers.py`.
 
 ## Run

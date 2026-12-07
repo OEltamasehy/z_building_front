@@ -6,9 +6,10 @@ super-admin API (`/api/v1/admin/`, `backoffice/` in the backend), which refuses 
 superuser.
 
 Built on the reply24-admin stack (same component patterns), with its own design system taken from the Z app's visual
-language (z_building_mobile `lib/core/theme.dart`): the red Z mark, construction green `#0C6B3E` for primary actions,
-orange `#F08A1C` highlights, white 20px-radius cards, pill chips, filled inputs, IBM Plex Sans Arabic. Arabic-first
-(RTL by default, English available), light and dark.
+language (z_building_mobile `lib/core/theme.dart`): the striped green Z (`#43DE79`) with the "BUILDING CONNECTIONS"
+wordmark, `#0B9444` for actions and the active state, white 18px-radius cards with a soft shadow on a neutral grey
+canvas, soft-green icon tiles, grey pill chips that turn solid green when selected, filled inputs, IBM Plex Sans
+Arabic. Arabic-first (RTL by default, English available), light and dark.
 
 ## Stack
 
@@ -89,7 +90,10 @@ src/
 
 ## Brand
 
-The logo is the app's Z mark: `src/components/brand/ZMark.tsx` is a vector copy of the app's `ZMarkPainter` (same
-coordinates and gradients), and `public/logo.svg` (favicon) is the same drawing. Design tokens are in `src/index.css`
-(`--z-*`, the app's `ZColors`), Ant Design tokens in `src/config/antdTheme.ts`, and every component style in
-`src/styles/theme.css`. The construction photo (`public/brand/site.jpg`) comes from the app's assets.
+The logo is the app's striped Z: `src/components/brand/ZMark.tsx` is a vector copy of the app's `ZMarkPainter` (same
+geometry; one even-odd path, so the stripes are holes and it works on any background). `ZMark` is the mark alone,
+`ZLogo` the lockup (mark | divider | "BUILDING / CONNECTIONS", or `stacked` like the app's splash), and
+`public/logo.svg` (favicon) is the same drawing. The login panel's backdrop (`BrandBackdrop.tsx`: towers and a
+network on deep green) is the app's splash, drawn as SVG. Design tokens are in `src/index.css` (`--z-*`, the app's
+`ZColors` / `ZRadius` / `zShadow`), Ant Design tokens in `src/config/antdTheme.ts`, and every component style in
+`src/styles/theme.css`. The Overview hero photo (`public/brand/hero_build.png`) is the app's `assets/images/hero_build.png`.

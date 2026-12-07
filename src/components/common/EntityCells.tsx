@@ -13,7 +13,7 @@ export const ZAvatar: React.FC<{
   src?: string | null;
   size?: number;
   square?: boolean;
-}> = ({ name = '', initials, color = '#0C6B3E', src, size = 40, square = false }) => (
+}> = ({ name = '', initials, color = '#0B9444', src, size = 40, square = false }) => (
   <span
     className={`z-av${square ? ' z-av--square' : ''}`}
     style={{

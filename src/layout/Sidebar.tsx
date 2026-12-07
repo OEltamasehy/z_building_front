@@ -57,7 +57,7 @@ export const Sidebar: React.FC<{ collapsed: boolean }> = ({ collapsed }) => {
     <div className={`z-sidebar${collapsed ? ' z-sidebar--collapsed' : ''}`} style={{ display: 'contents' }}>
       <div className={`z-sidebar__brand${collapsed ? ' z-sidebar__brand--collapsed' : ''}`}>
         <Link to="/" aria-label={t('common.appName')}>
-          {collapsed ? <ZMark size={34} /> : <ZLogo size={36} caption={t('common.adminCaption')} />}
+          {collapsed ? <ZMark size={36} /> : <ZLogo size={44} caption={t('common.adminCaption')} />}
         </Link>
       </div>
 

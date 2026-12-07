@@ -1,18 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Z">
-  <!-- The app's Z mark (z_building_mobile ZMarkPainter): red ribbon Z with a black tick. -->
-  <defs>
-    <linearGradient id="t" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F0414A"/>
-      <stop offset="1" stop-color="#9E1720"/>
-    </linearGradient>
-    <linearGradient id="b" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#9E1720"/>
-      <stop offset="0.5" stop-color="#D7262F"/>
-      <stop offset="1" stop-color="#9E1720"/>
-    </linearGradient>
-  </defs>
-  <path d="M4 24H94L88 40H4Z" fill="url(#t)"/>
-  <path d="M70 40H90L36 82H14Z" fill="#F0414A"/>
-  <path d="M14 82H94V98H8Z" fill="url(#b)"/>
-  <path d="M66 14L88 0L86 21Z" fill="#111111"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 0 472 472" role="img" aria-label="Z">
+  <!-- The app's striped Z (z_building_mobile ZMarkPainter), brand green; the stripes are holes. -->
+  <path fill="#43DE79" fill-rule="evenodd" d="M17 0L386.65 0L189.26 354L365 354L365 472L-0.04 472L197.35 118L17 118ZM36.5 19.5L252.28 19.5L246.14 30.5L36.5 30.5ZM178.39 373.5L345.5 373.5L345.5 384.5L172.25 384.5ZM274.68 19.5L285.98 19.5L44.54 452.5L33.24 452.5ZM36.5 53.5L233.32 53.5L227.18 64.5L36.5 64.5ZM159.43 407.5L345.5 407.5L345.5 418.5L153.29 418.5ZM308.38 19.5L319.68 19.5L78.24 452.5L66.94 452.5ZM36.5 87.5L214.36 87.5L208.23 98.5L36.5 98.5ZM140.47 441.5L345.5 441.5L345.5 452.5L134.34 452.5ZM342.08 19.5L353.38 19.5L111.94 452.5L100.64 452.5Z"/>
 </svg>
