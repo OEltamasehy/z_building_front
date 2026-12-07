@@ -5,5 +5,7 @@
   "collapseSidebar": "Collapse sidebar",
   "quickSearchPlaceholder": "Jump to a page…",
   "lightMode": "Light mode",
-  "darkMode": "Dark mode"
+  "darkMode": "Dark mode",
+  "needsAttention": "Needs your attention",
+  "allClear": "Nothing waiting for you 🎉"
 }

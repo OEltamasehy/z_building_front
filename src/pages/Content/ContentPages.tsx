@@ -1,8 +1,9 @@
 import React from 'react';
-import { Descriptions, Image, Space, Switch, Tag, Tooltip, Select } from 'antd';
+import { Descriptions, Image, Space, Switch, Tooltip, Select } from 'antd';
 import { FiFileText, FiMessageCircle, FiShoppingBag, FiClipboard, FiAward, FiUserCheck, FiStar } from 'react-icons/fi';
 import { commentsApi, jobsApi, listingsApi, postsApi, requestsApi, tendersApi, useBi, useBiField, useReference, useRefOptions } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Badge } from '@/components/common/StatusTag';
 import { CompanyCell, PersonCell } from '@/components/common/EntityCells';
 import { enumLabel, formatDate, formatDateTime, formatMoney, formatNumber } from '@/utils/format';
 import type { AdminComment, AdminJob, AdminListing, AdminPost, AdminRequest, AdminTender } from '@/types';
@@ -47,7 +48,7 @@ export const PostsPage: React.FC = () => {
       )}
       columns={[
         { title: t('posts.columns.author'), key: 'author', render: (_, p) => (p.company ? <CompanyCell company={p.company} /> : <PersonCell user={p.author} />) },
-        { title: t('posts.columns.kind'), dataIndex: 'kind', render: (v: string) => <Tag>{enumLabel(t, 'enums.postKind', v)}</Tag> },
+        { title: t('posts.columns.kind'), dataIndex: 'kind', render: (v: string) => <Badge tone="gray">{enumLabel(t, 'enums.postKind', v)}</Badge> },
         { title: t('posts.columns.text'), dataIndex: 'text', render: (v: string) => <Text value={v} /> },
         {
           title: t('posts.columns.engagement'),

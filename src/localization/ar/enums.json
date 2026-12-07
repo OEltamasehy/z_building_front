@@ -25,7 +25,9 @@
     "subcontractor": "مقاول باطن",
     "factory": "مصنع",
     "supplier": "مورد / تاجر",
-    "consultant": "مكتب استشاري"
+    "consultant": "مكتب استشاري",
+    "equipment": "تأجير معدات",
+    "scrap": "خردة وإعادة تدوير"
   },
   "accountType": {
     "individual": "فرد",

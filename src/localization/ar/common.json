@@ -36,5 +36,6 @@
   "copy": "نسخ",
   "copied": "تم النسخ",
   "searchPlaceholder": "بحث…",
-  "allStatuses": "كل الحالات"
+  "allStatuses": "كل الحالات",
+  "adminCaption": "لوحة الإدارة"
 }

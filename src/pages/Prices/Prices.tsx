@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Table, Button, Tag, Input, Space, Popconfirm, Select, Modal, Form, Switch, InputNumber, Tooltip, Alert } from 'antd';
+import { Table, Button, Input, Space, Popconfirm, Select, Modal, Form, Switch, InputNumber, Tooltip, Alert } from 'antd';
 import { FiTrendingUp, FiSearch, FiPlus, FiEdit2, FiTrash2 } from 'react-icons/fi';
 import { pricesApi, useBi, useBiField, useRefOptions, useReference } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Badge } from '@/components/common/StatusTag';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FilterPills } from '@/components/common/FilterPills';
 import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
@@ -146,9 +147,9 @@ const Prices: React.FC = () => {
               key: 'source',
               render: (_, p) => (
                 <div>
-                  <Tag color={p.source === 'official' ? 'green' : p.source === 'distributor' ? 'blue' : 'orange'}>
+                  <Badge tone={p.source === 'official' ? 'green' : p.source === 'distributor' ? 'blue' : 'orange'}>
                     {enumLabel(t, 'enums.priceSource', p.source)}
-                  </Tag>
+                  </Badge>
                   <div className="text-xs text-muted-foreground">{p.source_company?.name || biField(p, 'source_name')}</div>
                 </div>
               ),

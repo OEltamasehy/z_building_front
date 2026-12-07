@@ -1,5 +1,5 @@
 {
-  "subtitle": "Super admin dashboard for the Z platform",
+  "subtitle": "Sign in to run the Z platform.",
   "identifier": "Email or mobile number",
   "identifierPlaceholder": "admin@example.com",
   "password": "Password",
@@ -8,5 +8,18 @@
   "failed": "Could not sign in.",
   "brandEyebrow": "Super admins only",
   "brandTitle": "All of Z in one place",
-  "brandDesc": "People, companies, marketplace, tenders, reports and support — full control, with every action on the record."
+  "brandDesc": "People, companies, the marketplace, tenders, reports and support — everything on Z, in one console.",
+  "welcome": "Welcome back",
+  "note": "Super admins only — every action is on the audit record.",
+  "brandTitle1": "One platform",
+  "brandTitleAccent": "in your hands",
+  "brandTitle2": "for all of construction",
+  "tiles": {
+    "people": "People & companies",
+    "peopleText": "Create, verify, suspend",
+    "review": "Review",
+    "reviewText": "Reports, support, library",
+    "insight": "Live insight",
+    "insightText": "Platform numbers & audit"
+  }
 }

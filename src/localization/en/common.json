@@ -36,5 +36,6 @@
   "copy": "Copy",
   "copied": "Copied",
   "searchPlaceholder": "Search…",
-  "allStatuses": "All statuses"
+  "allStatuses": "All statuses",
+  "adminCaption": "Admin console"
 }

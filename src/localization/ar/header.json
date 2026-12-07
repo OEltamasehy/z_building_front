@@ -5,5 +5,7 @@
   "collapseSidebar": "طي القائمة",
   "quickSearchPlaceholder": "انتقل إلى صفحة…",
   "lightMode": "الوضع الفاتح",
-  "darkMode": "الوضع الداكن"
+  "darkMode": "الوضع الداكن",
+  "needsAttention": "يحتاج انتباهك",
+  "allClear": "لا شيء ينتظرك الآن 🎉"
 }

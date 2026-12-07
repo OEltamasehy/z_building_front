@@ -1,13 +1,12 @@
 import React from 'react';
-import { Drawer, Descriptions, Tag, Button, Space, Spin, Avatar, Table, Image, Rate } from 'antd';
+import { Drawer, Descriptions, Button, Space, Spin, Table, Image, Rate } from 'antd';
 import { FiEdit2, FiCheckCircle } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import { companiesApi } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
-import { StatusTag } from '@/components/common/StatusTag';
-import { PersonCell } from '@/components/common/EntityCells';
+import { Badge, StatusTag } from '@/components/common/StatusTag';
+import { PersonCell, ZAvatar } from '@/components/common/EntityCells';
 import { formatDate, formatDateTime, formatNumber } from '@/utils/format';
-import { initialsOf } from '@/utils/initials';
 import type { AdminCompany, CompanyMemberRow } from '@/types';
 
 interface Props {
@@ -32,9 +31,7 @@ export const CompanyDrawer: React.FC<Props> = ({ companyId, onClose, onEdit }) =
         <>
           {c.cover && <Image src={c.cover} className="z-thumb mb-4" style={{ width: '100%', maxHeight: 160, objectFit: 'cover' }} />}
           <div className="flex items-center gap-4 mb-6">
-            <Avatar size={64} shape="square" src={c.logo || undefined} className="z-avatar">
-              {initialsOf(c.name || '?')}
-            </Avatar>
+            <ZAvatar name={c.name} initials={c.initials} color={c.color} src={c.logo} size={68} square />
             <div>
               <div className="text-lg font-semibold flex items-center gap-2">
                 {c.name}
@@ -43,8 +40,8 @@ export const CompanyDrawer: React.FC<Props> = ({ companyId, onClose, onEdit }) =
               <div className="text-sm text-muted-foreground">{pick(c.tagline_ar, c.tagline_en)}</div>
               <Space size={4} className="mt-2" wrap>
                 <StatusTag value={c.status} />
-                <Tag>{t(`enums.orgKind.${c.kind}`)}</Tag>
-                {c.is_personal && <Tag>{t('companies.personal')}</Tag>}
+                <Badge tone="gray">{t(`enums.orgKind.${c.kind}`)}</Badge>
+                {c.is_personal && <Badge tone="gray">{t('companies.personal')}</Badge>}
               </Space>
             </div>
           </div>
@@ -98,7 +95,7 @@ export const CompanyDrawer: React.FC<Props> = ({ companyId, onClose, onEdit }) =
             dataSource={c.members ?? []}
             columns={[
               { title: t('companies.columns.member'), key: 'user', render: (_, m) => <PersonCell user={m.user} /> },
-              { title: t('companies.columns.role'), dataIndex: 'role', render: (v: string) => <Tag>{t(`enums.role.${v}`)}</Tag> },
+              { title: t('companies.columns.role'), dataIndex: 'role', render: (v: string) => <Badge tone="gray">{t(`enums.role.${v}`)}</Badge> },
               { title: t('companies.columns.since'), dataIndex: 'since', render: formatDate },
             ]}
           />

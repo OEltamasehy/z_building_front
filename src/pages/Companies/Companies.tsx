@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Table, Tag, Button, Input, Select, Tooltip, Space, Popconfirm, Switch } from 'antd';
+import { Table, Button, Input, Select, Tooltip, Space, Popconfirm, Switch } from 'antd';
 import { FiPlus, FiSearch, FiBriefcase, FiEdit2, FiEye, FiSlash, FiDownload } from 'react-icons/fi';
 import { companiesApi, useRefOptions, useReference } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FilterPills } from '@/components/common/FilterPills';
 import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
-import { StatusTag } from '@/components/common/StatusTag';
+import { Badge, StatusTag } from '@/components/common/StatusTag';
 import { CompanyCell, PersonCell } from '@/components/common/EntityCells';
 import { useDebounced } from '@/hooks/useDebounced';
 import { fetchAllForExport } from '@/hooks/useAdminList';
@@ -155,7 +155,7 @@ const Companies: React.FC = () => {
               render: (v: string, c) => (
                 <Space size={4}>
                   <StatusTag value={v} />
-                  {c.is_personal && <Tag>{t('companies.personal')}</Tag>}
+                  {c.is_personal && <Badge tone="gray">{t('companies.personal')}</Badge>}
                 </Space>
               ),
             },

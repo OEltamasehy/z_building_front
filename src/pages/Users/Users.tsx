@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Table, Tag, Button, Input, Select, Tooltip, Space, Popconfirm, Dropdown, Form } from 'antd';
+import { Table, Button, Input, Select, Tooltip, Space, Popconfirm, Dropdown, Form } from 'antd';
 import { FiPlus, FiSearch, FiUsers, FiEdit2, FiEye, FiMoreHorizontal, FiKey, FiLogOut, FiTrash2, FiDownload } from 'react-icons/fi';
 import { usersApi } from '@/hooks/resources';
 import { useCurrentUser } from '@/hooks/useAuth';
@@ -7,7 +7,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FilterPills } from '@/components/common/FilterPills';
 import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
-import { StatusTag } from '@/components/common/StatusTag';
+import { Badge, StatusTag } from '@/components/common/StatusTag';
 import { CompanyCell, PersonCell } from '@/components/common/EntityCells';
 import { ActionModal } from '@/components/common/ActionModal';
 import { useDebounced } from '@/hooks/useDebounced';
@@ -151,10 +151,10 @@ const Users: React.FC = () => {
               key: 'flags',
               render: (_, u) => (
                 <Space size={4} wrap>
-                  {u.is_superuser && <Tag color="purple">{t('users.superAdmin')}</Tag>}
-                  {u.verified && <Tag color="green">{t('users.verifiedBadge')}</Tag>}
-                  {u.demo && <Tag>{t('users.demo')}</Tag>}
-                  {!u.phone_verified_at && u.phone && <Tag color="gold">{t('users.phoneUnverified')}</Tag>}
+                  {u.is_superuser && <Badge tone="purple">{t('users.superAdmin')}</Badge>}
+                  {u.verified && <Badge tone="green">{t('users.verifiedBadge')}</Badge>}
+                  {u.demo && <Badge tone="gray">{t('users.demo')}</Badge>}
+                  {!u.phone_verified_at && u.phone && <Badge tone="amber">{t('users.phoneUnverified')}</Badge>}
                 </Space>
               ),
             },

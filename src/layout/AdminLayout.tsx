@@ -10,31 +10,26 @@ export const AdminLayout: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="app-root">
-      <Layout style={{ minHeight: '100vh' }}>
-        <Sider
-          width={252}
-          collapsedWidth={72}
-          collapsed={collapsed}
-          breakpoint="lg"
-          onBreakpoint={(broken) => {
-            if (broken) setCollapsed(true);
-          }}
-          className="app-sider"
-          style={{ position: 'sticky', top: 0, height: '100vh' }}
-        >
-          <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
-        </Sider>
-
-        <Layout className="app-main">
-          <div className="app-header-wrap">
-            <Header collapsed={collapsed} setCollapsed={setCollapsed} />
-          </div>
-          <Content className="app-content">
+    <Layout className="z-shell">
+      <Sider
+        width={268}
+        collapsedWidth={84}
+        collapsed={collapsed}
+        breakpoint="lg"
+        onBreakpoint={(broken) => setCollapsed(broken)}
+        className="z-sider"
+        trigger={null}
+      >
+        <Sidebar collapsed={collapsed} />
+      </Sider>
+      <Layout className="z-main">
+        <Header collapsed={collapsed} setCollapsed={setCollapsed} />
+        <Content className="z-content">
+          <div className="z-content__inner">
             <Outlet />
-          </Content>
-        </Layout>
+          </div>
+        </Content>
       </Layout>
-    </div>
+    </Layout>
   );
 };

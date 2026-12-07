@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Z Admin: the super admin dashboard of the Z platform (React 18 + Vite + TypeScript + Ant Design 6), on the
-reply24-admin stack and design system. Read `README.md` first. Its only backend is `z_building_backend`'s
+reply24-admin stack, with a design system taken from the Z app (`src/styles/theme.css`, tokens `--z-*` in `src/index.css`). Read `README.md` first. Its only backend is `z_building_backend`'s
 `/api/v1/admin/` (`backoffice/` there); the shapes are in `src/types.ts`, mirroring `backoffice/serializers.py`.
 
 ## Run
@@ -14,6 +14,7 @@ npm run lint
 
 ## Conventions
 
+* Styling: reuse the `z-*` classes and tokens (cards, `admin-pill` chips, `Badge` / `StatusTag`, `ZAvatar`, `z-tile`) instead of one-off colours; check light + dark and RTL + LTR.
 * Keep the reply24-admin patterns: `admin-page` → `PageHeader` → `admin-card` with `admin-toolbar` (`FilterPills` left,
   filters/search right) → antd `Table` with server pagination (`page`, `page_size`, `count`). Modals use
   `target: Row | 'new' | null`; detail views are `Drawer`s; deletes are `Popconfirm`s.

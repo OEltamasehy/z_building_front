@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Table, Button, Tag, Tooltip, Space, Popconfirm, Select, Typography } from 'antd';
+import { Table, Button, Tooltip, Space, Popconfirm, Select, Typography } from 'antd';
 import { FiFlag, FiEyeOff, FiCheck } from 'react-icons/fi';
 import { reportsApi } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FilterPills } from '@/components/common/FilterPills';
 import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
-import { StatusTag } from '@/components/common/StatusTag';
+import { Badge, StatusTag } from '@/components/common/StatusTag';
 import { PersonCell } from '@/components/common/EntityCells';
 import { enumLabel, formatDateTime } from '@/utils/format';
 import type { AdminReport } from '@/types';
@@ -90,8 +90,8 @@ const Reports: React.FC = () => {
               render: (_, r) => (
                 <div className="z-cell-text">
                   <Space size={4} className="mb-1">
-                    <Tag color="blue">{enumLabel(t, 'enums.targetType', r.target_type)}</Tag>
-                    {r.target && !r.target.exists && <Tag color="default">{t('reports.targetGone')}</Tag>}
+                    <Badge tone="blue">{enumLabel(t, 'enums.targetType', r.target_type)}</Badge>
+                    {r.target && !r.target.exists && <Badge tone="gray">{t('reports.targetGone')}</Badge>}
                     {r.target?.status && <StatusTag value={r.target.status} />}
                   </Space>
                   <div>{r.target?.label || <span className="text-muted-foreground">—</span>}</div>
@@ -106,7 +106,7 @@ const Reports: React.FC = () => {
               key: 'reason',
               render: (_, r) => (
                 <div className="z-cell-text">
-                  <Tag color="red">{enumLabel(t, 'enums.reason', r.reason)}</Tag>
+                  <Badge tone="red">{enumLabel(t, 'enums.reason', r.reason)}</Badge>
                   {r.note && <div className="text-xs text-muted-foreground mt-1">{r.note}</div>}
                 </div>
               ),
@@ -114,7 +114,7 @@ const Reports: React.FC = () => {
             {
               title: t('reports.columns.count'),
               dataIndex: 'reports_on_target',
-              render: (n: number) => <Tag color={n > 2 ? 'red' : n > 1 ? 'orange' : 'default'}>{n}</Tag>,
+              render: (n: number) => <Badge tone={n > 2 ? 'red' : n > 1 ? 'orange' : 'gray'}>{n}</Badge>,
             },
             { title: t('reports.columns.reporter'), key: 'reporter', render: (_, r) => <PersonCell user={r.reporter} /> },
             { title: t('common.status'), dataIndex: 'status', render: (v: string) => <StatusTag value={v} /> },

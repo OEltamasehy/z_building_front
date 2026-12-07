@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import dayjs, { type Dayjs } from 'dayjs';
-import { Table, Input, Select, DatePicker, Drawer, Descriptions, Tag, Button, Typography } from 'antd';
+import { Table, Input, Select, DatePicker, Drawer, Descriptions, Button, Typography } from 'antd';
 import { FiShield, FiSearch, FiEye } from 'react-icons/fi';
 import { useSearchParams } from 'react-router-dom';
 import { auditApi } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Badge } from '@/components/common/StatusTag';
 import { PageHeader } from '@/components/common/PageHeader';
 import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
 import { PersonCell } from '@/components/common/EntityCells';
@@ -44,7 +45,7 @@ const AuditLog: React.FC = () => {
     const op = typeof e.meta.op === 'string' ? e.meta.op : '';
     return (
       <span>
-        <Tag color={DANGER.has(e.action) ? 'red' : e.action.startsWith('admin') ? 'purple' : 'default'}>{t(`audit.actions.${e.action}`) || e.action_label}</Tag>
+        <Badge tone={DANGER.has(e.action) ? 'red' : e.action.startsWith('admin') ? 'purple' : 'gray'}>{t(`audit.actions.${e.action}`) || e.action_label}</Badge>
         {op && <code className="text-xs">{op}</code>}
       </span>
     );

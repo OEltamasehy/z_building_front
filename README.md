@@ -5,15 +5,17 @@ library, events, prices, announcements and the security audit log. It talks only
 super-admin API (`/api/v1/admin/`, `backoffice/` in the backend), which refuses everyone who is not an active
 superuser.
 
-Built on the reply24-admin stack and design system (same shell, components and patterns), recoloured with Z's palette
-(green `#0C6B3E`, orange `#F08A1C`) and Arabic-first (RTL by default, English available).
+Built on the reply24-admin stack (same component patterns), with its own design system taken from the Z app's visual
+language (z_building_mobile `lib/core/theme.dart`): the red Z mark, construction green `#0C6B3E` for primary actions,
+orange `#F08A1C` highlights, white 20px-radius cards, pill chips, filled inputs, IBM Plex Sans Arabic. Arabic-first
+(RTL by default, English available), light and dark.
 
 ## Stack
 
 | | |
 |---|---|
 | Build | Vite 5 + React 18 + TypeScript 5.8 (strict) |
-| UI | Ant Design 6.1 (pinned) + Tailwind 3 for layout utilities; `src/styles/layout.css` is the shared design system, `src/styles/z.css` the Z additions |
+| UI | Ant Design 6.1 (pinned) + Tailwind 3 for layout utilities; `src/styles/theme.css` is the Z design system |
 | Data | axios (`src/config/api.ts`: JWT bearer, single-flight refresh with rotating refresh tokens) + TanStack Query |
 | i18n | `src/localization/{ar,en}/<namespace>.json`, `useTranslation()` → `t('users.title')`; Arabic falls back to English, then the key |
 | Icons / dates / toasts | react-icons (Feather), dayjs, sonner |
@@ -85,7 +87,9 @@ src/
 └── utils/                  format, formErrors (backend field_errors → form fields), exportCsv, initials
 ```
 
-## Brand artwork
+## Brand
 
-Z has no logo file yet; `public/logo.svg` is a simple placeholder mark in the brand colours. Replace it (and the
-text logo in `Sidebar.tsx` / `Login.tsx`) when the artwork exists.
+The logo is the app's Z mark: `src/components/brand/ZMark.tsx` is a vector copy of the app's `ZMarkPainter` (same
+coordinates and gradients), and `public/logo.svg` (favicon) is the same drawing. Design tokens are in `src/index.css`
+(`--z-*`, the app's `ZColors`), Ant Design tokens in `src/config/antdTheme.ts`, and every component style in
+`src/styles/theme.css`. The construction photo (`public/brand/site.jpg`) comes from the app's assets.

@@ -1,60 +1,87 @@
 import React from 'react';
 import { Form, Input, Button } from 'antd';
-import { FiUser, FiLock, FiShield } from 'react-icons/fi';
+import { FiUser, FiLock, FiShield, FiGlobe, FiMoon, FiSun, FiUsers, FiFlag, FiActivity } from 'react-icons/fi';
 import { useLogin } from '@/hooks/useAuth';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useThemeMode } from '@/hooks/useThemeMode';
+import { ZLogo, ZMark } from '@/components/brand/ZMark';
 
+/** Sign-in, in the app's language: Z mark, filled fields, pill button; the brand panel mirrors the app's welcome screen. */
 const Login: React.FC = () => {
   const login = useLogin();
-  const { t } = useTranslation();
+  const { t, language, setLanguage } = useTranslation();
+  const { isDark, toggle } = useThemeMode();
+
+  const tiles = [
+    { icon: <FiUsers />, title: t('login.tiles.people'), text: t('login.tiles.peopleText') },
+    { icon: <FiFlag />, title: t('login.tiles.review'), text: t('login.tiles.reviewText') },
+    { icon: <FiActivity />, title: t('login.tiles.insight'), text: t('login.tiles.insightText') },
+  ];
 
   return (
-    <div className="login-page">
-      <div className="login-form-panel">
-        <div className="login-form-panel__inner">
-          <span className="z-logo">
-            <img src="/logo.svg" alt="" className="z-logo__mark" style={{ width: 48, height: 48 }} />
-            <span className="z-logo__text">
-              <span className="z-logo__name" style={{ fontSize: 24 }}>{t('common.appName')}</span>
-              <span className="z-logo__tagline">{t('common.tagline')}</span>
-            </span>
-          </span>
-          <p className="text-sm text-muted-foreground mt-3 mb-8">{t('login.subtitle')}</p>
-          <Form layout="vertical" onFinish={(values) => login.mutate(values)} autoComplete="on">
-            <Form.Item name="identifier" label={t('login.identifier')} rules={[{ required: true, whitespace: true }]}>
-              <Input
-                size="large"
-                dir="ltr"
-                autoComplete="username"
-                prefix={<FiUser className="text-muted-foreground" />}
-                placeholder={t('login.identifierPlaceholder')}
-              />
+    <div className="z-login">
+      <div className="z-login__form-side">
+        <div className="z-login__lang">
+          <button type="button" className="z-lang-pill" onClick={() => setLanguage(language === 'ar' ? 'en' : 'ar')}>
+            <FiGlobe size={16} />
+            <span>{language === 'ar' ? 'English' : 'العربية'}</span>
+          </button>
+          <button type="button" className="z-round-btn" onClick={toggle} aria-label={t('header.darkMode')}>
+            {isDark ? <FiSun size={18} /> : <FiMoon size={18} />}
+          </button>
+        </div>
+
+        <div className="z-login__form">
+          <ZMark size={64} />
+          <h1 className="z-login__title">{t('login.welcome')}</h1>
+          <p className="z-login__subtitle">{t('login.subtitle')}</p>
+
+          <Form layout="vertical" size="large" requiredMark={false} onFinish={(values) => login.mutate(values)} autoComplete="on">
+            <Form.Item name="identifier" label={t('login.identifier')} rules={[{ required: true, whitespace: true, message: t('form.required') }]}>
+              <Input dir="ltr" autoComplete="username" prefix={<FiUser color="var(--z-muted)" />} placeholder={t('login.identifierPlaceholder')} />
             </Form.Item>
-            <Form.Item name="password" label={t('login.password')} rules={[{ required: true }]}>
-              <Input.Password
-                size="large"
-                dir="ltr"
-                autoComplete="current-password"
-                prefix={<FiLock className="text-muted-foreground" />}
-                placeholder={t('login.passwordPlaceholder')}
-              />
+            <Form.Item name="password" label={t('login.password')} rules={[{ required: true, message: t('form.required') }]}>
+              <Input.Password dir="ltr" autoComplete="current-password" prefix={<FiLock color="var(--z-muted)" />} placeholder={t('login.passwordPlaceholder')} />
             </Form.Item>
-            <Button type="primary" htmlType="submit" size="large" block loading={login.isPending}>
+            <Button type="primary" htmlType="submit" block loading={login.isPending} className="z-login__submit">
               {t('login.submit')}
             </Button>
           </Form>
+
+          <div className="z-login__note">
+            <FiShield /> {t('login.note')}
+          </div>
         </div>
       </div>
 
-      <div className="login-brand-panel">
-        <div className="login-brand-panel__content">
-          <span className="login-brand-panel__eyebrow">
+      <aside className="z-login__brand">
+        <div className="z-login__brand-top">
+          <ZLogo size={40} onDark caption={t('common.adminCaption')} />
+          <span className="z-login__eyebrow">
             <FiShield size={13} /> {t('login.brandEyebrow')}
           </span>
-          <h2 className="login-brand-panel__title">{t('login.brandTitle')}</h2>
-          <p className="login-brand-panel__desc">{t('login.brandDesc')}</p>
         </div>
-      </div>
+
+        <div className="z-login__headline">
+          <div className="z-login__accent-line" />
+          <h2>
+            {t('login.brandTitle1')} <em>{t('login.brandTitleAccent')}</em>
+            <br />
+            {t('login.brandTitle2')}
+          </h2>
+          <p>{t('login.brandDesc')}</p>
+        </div>
+
+        <div className="z-login__tiles">
+          {tiles.map((tile) => (
+            <div className="z-login__tile" key={tile.title}>
+              {tile.icon}
+              <div className="z-login__tile-title">{tile.title}</div>
+              <div className="z-login__tile-text">{tile.text}</div>
+            </div>
+          ))}
+        </div>
+      </aside>
     </div>
   );
 };

@@ -20,6 +20,9 @@ export interface UserRef {
   email: string | null;
   avatar: string | null;
   is_superuser: boolean;
+  /** Same initials and colour as the person's avatar in the app. */
+  initials?: string;
+  color?: string;
 }
 
 export interface CompanyRef {
@@ -29,6 +32,8 @@ export interface CompanyRef {
   logo: string | null;
   verified: boolean;
   status: CompanyStatus;
+  initials?: string;
+  color?: string;
 }
 
 // ── Users ────────────────────────────────────────────────────────────────────
@@ -39,6 +44,8 @@ export type AccountType = 'individual' | 'company';
 export interface AdminUser {
   id: Id;
   name: string;
+  initials: string;
+  color: string;
   name_ar: string;
   name_en: string;
   phone: string;
@@ -96,6 +103,8 @@ export interface CompanyMemberRow {
 export interface AdminCompany {
   id: Id;
   name: string;
+  initials: string;
+  color: string;
   name_ar: string;
   name_en: string;
   tagline_ar: string;

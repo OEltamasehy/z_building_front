@@ -1,6 +1,6 @@
 {
   "greeting": "Welcome, {{name}}",
-  "subtitle": "What is happening on Z right now",
+  "subtitle": "Here's what is happening on Z today.",
   "users": "Users",
   "activeUsers": "{{count}} active",
   "companies": "Companies",
@@ -21,10 +21,26 @@
     "listings": "Listings",
     "requests": "Requests"
   },
-  "moreTotals": "More totals",
+  "moreTotals": "On the platform now",
   "onlineNow": "Online now",
   "posts": "Published posts",
   "tenders": "Published tenders",
   "jobs": "Open jobs",
-  "events": "Upcoming events"
+  "events": "Upcoming events",
+  "quick": {
+    "users": "Add user",
+    "announce": "Send announcement"
+  },
+  "hints": {
+    "reports": "Content users reported",
+    "tickets": "Messages waiting for a reply",
+    "library": "Uploads to review",
+    "companies": "Pages without the blue tick",
+    "audit": "Who did what, and when"
+  },
+  "allClear": "All clear",
+  "allClearHint": "No reports, messages or uploads waiting.",
+  "auditLink": "Audit log",
+  "monthSignups": "{{count}} signups this month",
+  "monthActivity": "This month: {{posts}} posts · {{listings}} listings · {{requests}} requests"
 }

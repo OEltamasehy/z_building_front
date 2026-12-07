@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Z">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Z">
+  <!-- The app's Z mark (z_building_mobile ZMarkPainter): red ribbon Z with a black tick. -->
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07502D"/>
-      <stop offset="0.55" stop-color="#0C6B3E"/>
-      <stop offset="1" stop-color="#F08A1C"/>
+    <linearGradient id="t" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F0414A"/>
+      <stop offset="1" stop-color="#9E1720"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9E1720"/>
+      <stop offset="0.5" stop-color="#D7262F"/>
+      <stop offset="1" stop-color="#9E1720"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <path d="M19 19h26v5.5L27.5 41H45v5.5H19V41l17.5-16.5H19z" fill="#fff"/>
+  <path d="M4 24H94L88 40H4Z" fill="url(#t)"/>
+  <path d="M70 40H90L36 82H14Z" fill="#F0414A"/>
+  <path d="M14 82H94V98H8Z" fill="url(#b)"/>
+  <path d="M66 14L88 0L86 21Z" fill="#111111"/>
 </svg>

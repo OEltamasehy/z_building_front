@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import dayjs, { type Dayjs } from 'dayjs';
-import { Table, Button, Tag, Input, Space, Popconfirm, Select, Modal, Form, Switch, DatePicker, Image, Tooltip } from 'antd';
+import { Table, Button, Input, Space, Popconfirm, Select, Modal, Form, Switch, DatePicker, Image, Tooltip } from 'antd';
 import { FiCalendar, FiSearch, FiPlus, FiEdit2, FiTrash2, FiMonitor } from 'react-icons/fi';
 import { eventsApi, useBiField, useRefOptions, useReference } from '@/hooks/resources';
 import { toPayload } from '@/hooks/useResource';
@@ -8,7 +8,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FilterPills } from '@/components/common/FilterPills';
 import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
-import { StatusTag } from '@/components/common/StatusTag';
+import { Badge, StatusTag } from '@/components/common/StatusTag';
 import { BiFields, CompanySelect, ImagePicker } from '@/components/common/FormFields';
 import { useDebounced } from '@/hooks/useDebounced';
 import { applyFormErrors } from '@/utils/formErrors';
@@ -115,7 +115,7 @@ const Events: React.FC = () => {
                 </div>
               ),
             },
-            { title: t('events.columns.kind'), dataIndex: 'kind', render: (v: string) => <Tag>{enumLabel(t, 'enums.eventKind', v)}</Tag> },
+            { title: t('events.columns.kind'), dataIndex: 'kind', render: (v: string) => <Badge tone="gray">{enumLabel(t, 'enums.eventKind', v)}</Badge> },
             { title: t('events.columns.starts'), dataIndex: 'starts_at', render: formatDateTime },
             { title: t('events.columns.ends'), dataIndex: 'ends_at', render: formatDateTime },
             { title: t('events.columns.attendees'), dataIndex: 'attendees_count', render: formatNumber },

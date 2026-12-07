@@ -161,7 +161,7 @@ export function ModeratedPage<T extends Row>({
                   <Select
                     size="small"
                     value={row.status}
-                    style={{ width: 150 }}
+                    style={{ width: 128 }}
                     popupMatchSelectWidth={false}
                     onChange={(value) => update.mutate({ id: row.id, payload: { status: value } as Partial<T> })}
                     options={statuses.map((s) => ({ value: s, label: t(`enums.status.${s}`) }))}

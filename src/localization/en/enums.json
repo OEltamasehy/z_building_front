@@ -25,7 +25,9 @@
     "subcontractor": "Subcontractor",
     "factory": "Factory",
     "supplier": "Supplier",
-    "consultant": "Consultant"
+    "consultant": "Consultant",
+    "equipment": "Equipment rental",
+    "scrap": "Scrap & recycling"
   },
   "accountType": {
     "individual": "Individual",

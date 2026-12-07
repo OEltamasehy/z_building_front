@@ -1,13 +1,12 @@
 import React from 'react';
-import { Drawer, Descriptions, Tag, Button, Space, Spin, Avatar } from 'antd';
+import { Drawer, Descriptions, Button, Space, Spin } from 'antd';
 import { FiEdit2, FiKey, FiLogOut, FiShield } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import { usersApi, useBi, useReference } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
-import { StatusTag } from '@/components/common/StatusTag';
-import { CompanyCell } from '@/components/common/EntityCells';
+import { Badge, StatusTag } from '@/components/common/StatusTag';
+import { CompanyCell, ZAvatar } from '@/components/common/EntityCells';
 import { formatDateTime } from '@/utils/format';
-import { initialsOf } from '@/utils/initials';
 import type { AdminUser } from '@/types';
 
 interface Props {
@@ -37,9 +36,7 @@ export const UserDrawer: React.FC<Props> = ({ userId, onClose, onEdit, onSetPass
       ) : (
         <>
           <div className="flex items-center gap-4 mb-6">
-            <Avatar size={64} src={user.avatar || undefined} className="z-avatar">
-              {initialsOf(user.name || '?')}
-            </Avatar>
+            <ZAvatar name={user.name} initials={user.initials} color={user.color} src={user.avatar} size={68} />
             <div>
               <div className="text-lg font-semibold flex items-center gap-2">
                 {user.name || '—'}
@@ -48,8 +45,8 @@ export const UserDrawer: React.FC<Props> = ({ userId, onClose, onEdit, onSetPass
               <div className="text-sm text-muted-foreground">{pick(user.title_ar, user.title_en)}</div>
               <Space size={4} className="mt-2" wrap>
                 <StatusTag value={user.deleted_at ? 'removed' : user.status} />
-                {user.is_superuser && <Tag color="purple">{t('users.superAdmin')}</Tag>}
-                {user.verified && <Tag color="green">{t('users.verifiedBadge')}</Tag>}
+                {user.is_superuser && <Badge tone="purple">{t('users.superAdmin')}</Badge>}
+                {user.verified && <Badge tone="green">{t('users.verifiedBadge')}</Badge>}
               </Space>
             </div>
           </div>
@@ -72,7 +69,7 @@ export const UserDrawer: React.FC<Props> = ({ userId, onClose, onEdit, onSetPass
           <Descriptions column={1} size="small" bordered>
             <Descriptions.Item label={t('users.fields.phone')}>
               <span dir="ltr">{user.phone || '—'}</span>{' '}
-              {user.phone && (user.phone_verified_at ? <Tag color="green">{t('users.phoneVerified')}</Tag> : <Tag color="gold">{t('users.phoneUnverified')}</Tag>)}
+              {user.phone && (user.phone_verified_at ? <Badge tone="green">{t('users.phoneVerified')}</Badge> : <Badge tone="amber">{t('users.phoneUnverified')}</Badge>)}
             </Descriptions.Item>
             <Descriptions.Item label={t('users.fields.email')}>
               <span dir="ltr">{user.email || '—'}</span>

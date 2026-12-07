@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Table, Button, Tag, Input, Space, Drawer, Descriptions, Select, Form } from 'antd';
+import { Table, Button, Input, Space, Drawer, Descriptions, Select, Form } from 'antd';
 import { FiLifeBuoy, FiSearch, FiEye, FiSend, FiPaperclip } from 'react-icons/fi';
 import { ticketsApi } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FilterPills } from '@/components/common/FilterPills';
 import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
-import { StatusTag } from '@/components/common/StatusTag';
+import { Badge, StatusTag } from '@/components/common/StatusTag';
 import { PersonCell } from '@/components/common/EntityCells';
 import { useDebounced } from '@/hooks/useDebounced';
 import { enumLabel, formatDateTime } from '@/utils/format';
@@ -98,7 +98,7 @@ const Tickets: React.FC = () => {
                 </div>
               ),
             },
-            { title: t('tickets.columns.kind'), dataIndex: 'kind', render: (v: string) => <Tag>{enumLabel(t, 'enums.ticketKind', v)}</Tag> },
+            { title: t('tickets.columns.kind'), dataIndex: 'kind', render: (v: string) => <Badge tone="gray">{enumLabel(t, 'enums.ticketKind', v)}</Badge> },
             { title: t('tickets.columns.user'), key: 'user', render: (_, x) => <PersonCell user={x.user} /> },
             { title: t('common.status'), dataIndex: 'status', render: (v: string) => <StatusTag value={v} /> },
             { title: t('common.createdAt'), dataIndex: 'created_at', render: formatDateTime },
@@ -138,7 +138,7 @@ const TicketDrawer: React.FC<{ ticketId: string | null; onClose: () => void }> =
         <>
           <Space className="mb-4" wrap>
             <StatusTag value={ticket.status} />
-            <Tag>{enumLabel(t, 'enums.ticketKind', ticket.kind)}</Tag>
+            <Badge tone="gray">{enumLabel(t, 'enums.ticketKind', ticket.kind)}</Badge>
             {ticket.status !== 'closed' ? (
               <Button size="small" onClick={() => update.mutate({ id: ticket.id, payload: { status: 'closed' } })}>
                 {t('tickets.close')}

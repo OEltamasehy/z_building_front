@@ -1,6 +1,6 @@
 {
   "greeting": "أهلًا {{name}}",
-  "subtitle": "ما يحدث على منصة زِد الآن",
+  "subtitle": "هذا ما يحدث على زِد اليوم.",
   "users": "المستخدمون",
   "activeUsers": "{{count}} نشط",
   "companies": "الشركات",
@@ -21,10 +21,26 @@
     "listings": "إعلانات",
     "requests": "طلبات"
   },
-  "moreTotals": "أرقام أخرى",
+  "moreTotals": "على المنصة الآن",
   "onlineNow": "متصل الآن",
   "posts": "منشورات منشورة",
   "tenders": "مناقصات منشورة",
   "jobs": "وظائف مفتوحة",
-  "events": "فعاليات قادمة"
+  "events": "فعاليات قادمة",
+  "quick": {
+    "users": "إضافة مستخدم",
+    "announce": "إرسال إعلان"
+  },
+  "hints": {
+    "reports": "محتوى أبلغ عنه المستخدمون",
+    "tickets": "رسائل تنتظر ردك",
+    "library": "ملفات مرفوعة للمراجعة",
+    "companies": "صفحات بلا علامة توثيق",
+    "audit": "من فعل ماذا ومتى"
+  },
+  "allClear": "كل شيء تحت السيطرة",
+  "allClearHint": "لا بلاغات ولا رسائل ولا ملفات تنتظر.",
+  "auditLink": "سجل الأمان",
+  "monthSignups": "{{count}} تسجيل هذا الشهر",
+  "monthActivity": "هذا الشهر: {{posts}} منشور · {{listings}} إعلان · {{requests}} طلب"
 }

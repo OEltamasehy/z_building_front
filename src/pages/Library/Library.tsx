@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Table, Button, Tag, Input, Space, Select, Modal, Form, Upload, InputNumber, Radio, Tooltip } from 'antd';
+import { Table, Button, Input, Space, Select, Modal, Form, Upload, InputNumber, Radio, Tooltip } from 'antd';
 import { FiBookOpen, FiSearch, FiCheck, FiX, FiUpload, FiExternalLink, FiPlus } from 'react-icons/fi';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -9,7 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FilterPills } from '@/components/common/FilterPills';
 import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
-import { StatusTag } from '@/components/common/StatusTag';
+import { Badge, StatusTag } from '@/components/common/StatusTag';
 import { CompanyCell, PersonCell } from '@/components/common/EntityCells';
 import { useDebounced } from '@/hooks/useDebounced';
 import { applyFormErrors } from '@/utils/formErrors';
@@ -134,7 +134,7 @@ const Library: React.FC = () => {
               key: 'file',
               render: (_, x) => (
                 <Space size={4}>
-                  <Tag>{x.file_type}</Tag>
+                  <Badge tone="gray">{x.file_type}</Badge>
                   {x.file ? (
                     <a href={x.file} target="_blank" rel="noreferrer noopener">
                       {formatBytes(x.size_bytes)} <FiExternalLink size={11} />
