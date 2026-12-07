@@ -1,4 +1,4 @@
-# Z Admin — super admin dashboard
+# Z Admin — super admin dashboard 1
 
 The web dashboard for running the Z platform: accounts, company pages, every kind of user content, reports, support,
 library, events, prices, announcements and the security audit log. It talks only to `z_building_backend`'s
