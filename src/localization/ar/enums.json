@@ -1,0 +1,109 @@
+{
+  "status": {
+    "active": "نشط",
+    "inactive": "معطّل",
+    "pending_verification": "بانتظار تأكيد الرقم",
+    "suspended": "موقوفة",
+    "published": "منشور",
+    "removed": "أزيل",
+    "open": "مفتوح",
+    "closed": "مغلق",
+    "awarded": "تم الاختيار",
+    "sold": "مباع",
+    "archived": "مؤرشف",
+    "cancelled": "ملغى",
+    "draft": "مسودة",
+    "pending": "بانتظار المراجعة",
+    "rejected": "مرفوض",
+    "answered": "تم الرد",
+    "actioned": "تم الإجراء",
+    "dismissed": "بلا إجراء"
+  },
+  "orgKind": {
+    "developer": "مطور عقاري",
+    "contractor": "مقاول",
+    "subcontractor": "مقاول باطن",
+    "factory": "مصنع",
+    "supplier": "مورد / تاجر",
+    "consultant": "مكتب استشاري"
+  },
+  "accountType": {
+    "individual": "فرد",
+    "company": "شركة"
+  },
+  "postKind": {
+    "general": "منشور",
+    "projectUpdate": "تحديث مشروع",
+    "product": "منتج",
+    "request": "طلب توريد",
+    "offer": "توافر",
+    "article": "مقال",
+    "tender": "مناقصة"
+  },
+  "visibility": {
+    "public": "الجميع",
+    "network": "الشبكة فقط"
+  },
+  "listingType": {
+    "sale": "بيع",
+    "rent": "إيجار"
+  },
+  "eventKind": {
+    "expo": "معرض",
+    "conference": "مؤتمر",
+    "workshop": "ورشة",
+    "webinar": "ندوة أونلاين",
+    "site_tour": "زيارة موقع"
+  },
+  "priceSource": {
+    "official": "سعر المصنع الرسمي",
+    "distributor": "الموزع المعتمد",
+    "market": "متوسط السوق"
+  },
+  "section": {
+    "library": "المكتبة الهندسية",
+    "bim": "موارد BIM"
+  },
+  "reason": {
+    "spam": "احتيال أو إزعاج",
+    "misleading": "معلومات أو أسعار مضللة",
+    "offensive": "محتوى مسيء",
+    "other": "أخرى"
+  },
+  "targetType": {
+    "post": "منشور",
+    "comment": "تعليق",
+    "person": "شخص",
+    "company": "شركة",
+    "listing": "إعلان",
+    "request": "طلب توريد",
+    "tender": "مناقصة",
+    "job": "وظيفة",
+    "message": "رسالة",
+    "library": "ملف مكتبة"
+  },
+  "ticketKind": {
+    "contact": "تواصل",
+    "problem": "مشكلة",
+    "feedback": "اقتراح",
+    "account": "الحساب أو التوثيق"
+  },
+  "role": {
+    "owner": "المالك",
+    "admin": "مدير",
+    "member": "عضو"
+  },
+  "audience": {
+    "all": "كل المستخدمين",
+    "individuals": "الأفراد",
+    "companies": "حسابات الشركات"
+  },
+  "employmentType": {
+    "full_time": "دوام كامل",
+    "part_time": "دوام جزئي",
+    "hybrid": "هجين",
+    "remote": "عن بُعد",
+    "project": "مشروع",
+    "internship": "تدريب"
+  }
+}

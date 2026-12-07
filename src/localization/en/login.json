@@ -1,0 +1,12 @@
+{
+  "subtitle": "Super admin dashboard for the Z platform",
+  "identifier": "Email or mobile number",
+  "identifierPlaceholder": "admin@example.com",
+  "password": "Password",
+  "passwordPlaceholder": "••••••••",
+  "submit": "Sign in",
+  "failed": "Could not sign in.",
+  "brandEyebrow": "Super admins only",
+  "brandTitle": "All of Z in one place",
+  "brandDesc": "People, companies, marketplace, tenders, reports and support — full control, with every action on the record."
+}

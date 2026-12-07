@@ -1,0 +1,20 @@
+{
+  "title": "Announcements",
+  "subtitle": "An in-app notification to everyone or one audience",
+  "new": "New announcement",
+  "note": "Appears in the app notifications of every active account in the audience. Not sent as a push.",
+  "text": "Text",
+  "audience": "Audience",
+  "target": "Opens on tap",
+  "targetHint": "An app route such as /events or /prices (optional).",
+  "targetRule": "A route starting with /",
+  "send": "Send",
+  "confirmTitle": "Send the announcement?",
+  "confirmBody": "It goes to: {{audience}}. It cannot be recalled.",
+  "sent": "Sent to {{count}} accounts.",
+  "history": "Sent announcements",
+  "none": "No announcements yet",
+  "recipients": "Recipients",
+  "sentBy": "Sent by",
+  "sentAt": "Sent"
+}

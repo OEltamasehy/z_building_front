@@ -1,0 +1,24 @@
+{
+  "title": "رسائل الدعم",
+  "subtitle": "رسائل المستخدمين من التطبيق — يصلهم الرد كإشعار",
+  "allKinds": "كل الأنواع",
+  "searchPlaceholder": "الموضوع أو الرسالة أو المستخدم",
+  "columns": {
+    "subject": "الموضوع",
+    "kind": "النوع",
+    "user": "المستخدم"
+  },
+  "reply": "رد",
+  "close": "إغلاق",
+  "reopen": "إعادة فتح",
+  "device": "الجهاز",
+  "attachment": "مرفق",
+  "openAttachment": "فتح المرفق",
+  "message": "الرسالة",
+  "repliedAt": "تم الرد في {{date}}",
+  "yourReply": "ردك",
+  "replyHint": "يُرسل للمستخدم إشعار داخل التطبيق.",
+  "sendReply": "إرسال الرد",
+  "updateReply": "تحديث الرد",
+  "replied": "تم إرسال الرد."
+}

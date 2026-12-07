@@ -1,0 +1,15 @@
+{
+  "title": "المناقصات",
+  "subtitle": "مناقصات المطورين والمقاولين",
+  "searchPlaceholder": "عنوان المناقصة أو الجهة",
+  "columns": {
+    "tender": "المناقصة",
+    "owner": "الجهة",
+    "deadline": "آخر موعد",
+    "interest": "المهتمون"
+  },
+  "package": "الحزمة",
+  "scope": "النطاق",
+  "estimatedValue": "القيمة التقديرية",
+  "siteVisit": "زيارة الموقع"
+}

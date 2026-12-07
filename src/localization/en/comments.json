@@ -1,0 +1,11 @@
+{
+  "title": "Comments",
+  "subtitle": "Comments on posts",
+  "searchPlaceholder": "Comment text",
+  "columns": {
+    "author": "Author",
+    "text": "Comment",
+    "post": "On post",
+    "likes": "Likes"
+  }
+}

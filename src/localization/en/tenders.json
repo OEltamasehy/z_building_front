@@ -1,0 +1,15 @@
+{
+  "title": "Tenders",
+  "subtitle": "Tenders from developers and contractors",
+  "searchPlaceholder": "Tender title or owner",
+  "columns": {
+    "tender": "Tender",
+    "owner": "Owner",
+    "deadline": "Deadline",
+    "interest": "Interested"
+  },
+  "package": "Package",
+  "scope": "Scope",
+  "estimatedValue": "Estimated value",
+  "siteVisit": "Site visit"
+}

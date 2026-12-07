@@ -1,0 +1,41 @@
+{
+  "title": "سجل الأمان",
+  "subtitle": "كل عملية حساسة: من وماذا ومتى ومن أين (تُمحى عناوين IP بعد 180 يومًا)",
+  "allActions": "كل العمليات",
+  "searchPlaceholder": "اسم أو معرّف أو IP",
+  "columns": {
+    "when": "الوقت",
+    "action": "العملية",
+    "actor": "المنفذ",
+    "target": "على",
+    "ip": "IP"
+  },
+  "details": "تفاصيل العملية",
+  "userAgent": "المتصفح / الجهاز",
+  "requestId": "معرّف الطلب",
+  "meta": "بيانات إضافية",
+  "actions": {
+    "admin_sign_in": "دخول لوحة المشرف",
+    "admin_action": "إجراء من لوحة المشرف",
+    "sign_in": "تسجيل دخول",
+    "sign_in_failed": "دخول مرفوض",
+    "account_created": "إنشاء حساب",
+    "signed_out_everywhere": "خروج من كل الأجهزة",
+    "password_changed": "تغيير كلمة المرور",
+    "password_change_failed": "تغيير كلمة مرور مرفوض",
+    "password_reset": "استعادة كلمة المرور",
+    "phone_changed": "تغيير الرقم",
+    "account_deleted": "حذف حساب",
+    "company_created": "إنشاء صفحة شركة",
+    "company_updated": "تعديل صفحة شركة",
+    "member_added": "إضافة عضو فريق",
+    "member_role": "تغيير دور عضو",
+    "member_removed": "إزالة عضو فريق",
+    "offer_accepted": "قبول عرض",
+    "offer_declined": "رفض عرض",
+    "request_closed": "إغلاق طلب توريد",
+    "tender_closed": "إغلاق مناقصة",
+    "report_filed": "بلاغ",
+    "blocked": "حظر"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Supply requests",
+  "subtitle": "Material requests and supplier offers",
+  "searchPlaceholder": "Request title",
+  "columns": {
+    "request": "Request",
+    "requester": "Requester",
+    "quantity": "Quantity",
+    "closes": "Closes",
+    "offers": "Offers"
+  },
+  "postedBy": "Posted by",
+  "needBy": "Needed by"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Events",
+  "subtitle": "Expos, conferences and workshops shown in the app",
+  "add": "Add event",
+  "editTitle": "Edit event",
+  "allKinds": "All kinds",
+  "searchPlaceholder": "Title or venue",
+  "online": "Online",
+  "columns": {
+    "event": "Event",
+    "kind": "Kind",
+    "starts": "Starts",
+    "ends": "Ends",
+    "attendees": "Attending"
+  },
+  "fields": {
+    "title": "Title",
+    "when": "When",
+    "venue": "Venue",
+    "url": "Registration link",
+    "organizer": "Organizer",
+    "organizerCompany": "Organizer page on Z",
+    "description": "Description",
+    "tags": "Tags",
+    "image": "Image"
+  },
+  "organizerCompanyHint": "Optional: links the event to a company page."
+}

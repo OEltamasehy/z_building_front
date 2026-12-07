@@ -1,0 +1,5 @@
+{
+  "loadFailed": "Could not load the data",
+  "forbiddenTitle": "No permission",
+  "forbiddenDescription": "This account is no longer a super admin."
+}

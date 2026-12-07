@@ -1,0 +1,11 @@
+{
+  "created": "تمت الإضافة.",
+  "saved": "تم الحفظ.",
+  "deleted": "تم الحذف.",
+  "removed": "تمت الإزالة.",
+  "done": "تم.",
+  "createFailed": "تعذّرت الإضافة.",
+  "saveFailed": "تعذّر الحفظ.",
+  "deleteFailed": "تعذّر الحذف.",
+  "actionFailed": "تعذّر تنفيذ الإجراء."
+}

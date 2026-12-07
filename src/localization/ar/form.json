@@ -1,0 +1,11 @@
+{
+  "arabic": "عربي",
+  "english": "إنجليزي",
+  "oneLanguageRequired": "اكتب النص بالعربية أو الإنجليزية على الأقل.",
+  "chooseImage": "اختر صورة",
+  "replaceImage": "تغيير الصورة",
+  "searchPerson": "ابحث بالاسم أو الرقم أو البريد",
+  "required": "مطلوب",
+  "commaList": "افصل بين العناصر بفاصلة",
+  "searchCompany": "ابحث باسم الشركة"
+}

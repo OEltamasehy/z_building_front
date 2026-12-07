@@ -1,0 +1,30 @@
+{
+  "greeting": "أهلًا {{name}}",
+  "subtitle": "ما يحدث على منصة زِد الآن",
+  "users": "المستخدمون",
+  "activeUsers": "{{count}} نشط",
+  "companies": "الشركات",
+  "verifiedCompanies": "{{count}} موثقة",
+  "listings": "إعلانات السوق",
+  "activeListings": "معروضة الآن",
+  "requests": "طلبات التوريد",
+  "openRequests": "تستقبل عروضًا",
+  "attention": "يحتاج انتباهك",
+  "openReports": "بلاغات مفتوحة",
+  "openTickets": "رسائل دعم بلا رد",
+  "pendingLibrary": "ملفات بانتظار المراجعة",
+  "unverifiedCompanies": "شركات غير موثقة",
+  "last30Days": "آخر 30 يومًا",
+  "series": {
+    "signups": "تسجيلات جديدة",
+    "posts": "منشورات",
+    "listings": "إعلانات",
+    "requests": "طلبات"
+  },
+  "moreTotals": "أرقام أخرى",
+  "onlineNow": "متصل الآن",
+  "posts": "منشورات منشورة",
+  "tenders": "مناقصات منشورة",
+  "jobs": "وظائف مفتوحة",
+  "events": "فعاليات قادمة"
+}

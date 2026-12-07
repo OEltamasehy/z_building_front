@@ -1,0 +1,24 @@
+{
+  "title": "Marketplace",
+  "subtitle": "Sale, rent and surplus listings: review and feature",
+  "searchPlaceholder": "Listing title",
+  "allCategories": "All categories",
+  "featuredFilter": "Featured",
+  "featuredOnly": "Featured only",
+  "notFeatured": "Not featured",
+  "featured": "Featured",
+  "day": "day",
+  "columns": {
+    "listing": "Listing",
+    "seller": "Seller",
+    "price": "Price",
+    "activity": "Activity"
+  },
+  "activityValue": "{{views}} views · {{offers}} offers · {{saves}} saves",
+  "createdBy": "Created by",
+  "category": "Category",
+  "condition": "Condition",
+  "type": "Type",
+  "quantity": "Quantity",
+  "description": "Description"
+}

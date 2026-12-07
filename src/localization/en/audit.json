@@ -1,0 +1,41 @@
+{
+  "title": "Audit log",
+  "subtitle": "Every sensitive action: who, what, when, from where (IPs cleared after 180 days)",
+  "allActions": "All actions",
+  "searchPlaceholder": "Name, id or IP",
+  "columns": {
+    "when": "When",
+    "action": "Action",
+    "actor": "Actor",
+    "target": "Target",
+    "ip": "IP"
+  },
+  "details": "Event details",
+  "userAgent": "User agent",
+  "requestId": "Request id",
+  "meta": "Details",
+  "actions": {
+    "admin_sign_in": "Admin sign-in",
+    "admin_action": "Admin action",
+    "sign_in": "Signed in",
+    "sign_in_failed": "Sign-in refused",
+    "account_created": "Account created",
+    "signed_out_everywhere": "Signed out everywhere",
+    "password_changed": "Password changed",
+    "password_change_failed": "Password change refused",
+    "password_reset": "Password reset",
+    "phone_changed": "Number changed",
+    "account_deleted": "Account deleted",
+    "company_created": "Company created",
+    "company_updated": "Company edited",
+    "member_added": "Member added",
+    "member_role": "Member role changed",
+    "member_removed": "Member removed",
+    "offer_accepted": "Offer accepted",
+    "offer_declined": "Offer declined",
+    "request_closed": "Request closed",
+    "tender_closed": "Tender closed",
+    "report_filed": "Report filed",
+    "blocked": "Blocked"
+  }
+}

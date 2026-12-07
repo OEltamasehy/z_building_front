@@ -1,0 +1,16 @@
+{
+  "title": "Posts",
+  "subtitle": "Feed posts: review, hide, restore",
+  "searchPlaceholder": "Post text or author",
+  "allKinds": "All kinds",
+  "columns": {
+    "author": "Author",
+    "company": "Company",
+    "kind": "Kind",
+    "text": "Text",
+    "engagement": "Engagement"
+  },
+  "engagementValue": "{{likes}} likes · {{comments}} comments · {{shares}} shares",
+  "visibility": "Visibility",
+  "editedAt": "Edited"
+}

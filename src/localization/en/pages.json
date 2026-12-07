@@ -1,0 +1,16 @@
+{
+  "title": "Pages",
+  "subtitle": "Terms, privacy and help pages",
+  "add": "Add page",
+  "editTitle": "Edit page {{slug}}",
+  "body": "Body",
+  "deleteConfirm": "Delete the page? Its link in the app stops working.",
+  "columns": {
+    "slug": "Slug",
+    "title": "Title",
+    "updated": "Updated"
+  },
+  "slugHint": "How the app opens the page, e.g. terms or privacy.",
+  "slugRule": "Lowercase letters, digits and dashes only.",
+  "slugWarning": "Changing the slug breaks links to it in the app."
+}

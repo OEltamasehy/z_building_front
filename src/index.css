@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+
+    /* Z palette on the reply24-admin design system: the app's green (#0C6B3E)
+       with its orange accent (#F08A1C), from z_building_mobile lib/core/theme.dart. */
+    --background: 150 33% 98%;
+    --foreground: 153 69% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 153 69% 5%;
+
+    --primary: 152 80% 23%;
+    --primary-foreground: 150 33% 98%;
+
+    --secondary: 150 29% 93%;
+    --secondary-foreground: 158 58% 6%;
+
+    --muted: 150 29% 93%;
+    --muted-foreground: 150 7% 38%;
+
+    --accent: 145 32% 93%;
+    --accent-foreground: 151 84% 17%;
+
+    --destructive: 356 88% 50%;
+    --destructive-foreground: 0 0% 99%;
+
+    --success: 159 63% 30%;
+    --success-foreground: 150 33% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 42 32% 88%;
+    --input: 42 32% 88%;
+    --ring: 152 80% 23%;
+
+    --radius: 0.85rem;
+
+    /* Brand gradient — Z green to Z orange (z_building_mobile lib/core/theme.dart). This is the signature "primary
+       action" treatment (buttons, the active sidebar item, the login panel). */
+    --gradient-brand: linear-gradient(135deg, #07502D 0%, #0C6B3E 45%, #F08A1C 100%);
+
+    /* Flat aliases so plain CSS (outside Tailwind utility classes) can read
+       the same tokens without re-wrapping every value in hsl(var(...)). */
+    --admin-bg: hsl(var(--background));
+    --admin-surface: hsl(var(--card));
+    --admin-surface-2: hsl(var(--secondary));
+    --admin-border: hsl(var(--border));
+    --admin-text: hsl(var(--foreground));
+    --admin-text-secondary: hsl(var(--muted-foreground));
+    --admin-text-tertiary: hsl(var(--muted-foreground) / 0.7);
+    --admin-primary: hsl(var(--primary));
+    --admin-primary-foreground: hsl(var(--primary-foreground));
+    --admin-primary-light: hsl(var(--accent));
+    --admin-shadow-sm: 0 1px 2px rgba(4, 22, 14, 0.06);
+    --admin-shadow-md: 0 8px 28px rgba(4, 22, 14, 0.1);
+    --admin-shadow-brand: 0 10px 28px -8px hsl(var(--primary) / 0.45);
+    --admin-scrollbar-track: transparent;
+    --admin-scrollbar-thumb: hsl(var(--primary) / 0.3);
+  }
+
+  .dark {
+    /* Dark palette — dark navy surfaces with a lighter Z green as primary. */
+    --background: 211 93% 5%;
+    --foreground: 208 48% 94%;
+
+    --card: 209 73% 7%;
+    --card-foreground: 208 48% 94%;
+
+    --primary: 147 60% 47%;
+    --primary-foreground: 211 100% 3%;
+
+    --secondary: 211 69% 10%;
+    --secondary-foreground: 208 48% 94%;
+
+    --muted: 211 69% 10%;
+    --muted-foreground: 203 20% 62%;
+
+    --accent: 214 81% 16%;
+    --accent-foreground: 208 48% 94%;
+
+    --destructive: 357 90% 51%;
+    --destructive-foreground: 208 48% 94%;
+
+    --success: 183 80% 45%;
+    --success-foreground: 211 100% 3%;
+
+    --warning: 38 80% 58%;
+    --warning-foreground: 211 93% 5%;
+
+    --border: 211 56% 15%;
+    --input: 211 56% 15%;
+    --ring: 147 60% 47%;
+
+    --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --admin-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+    --admin-shadow-brand: 0 10px 28px -8px hsl(var(--primary) / 0.55);
+    --admin-scrollbar-thumb: hsl(var(--primary) / 0.4);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+  }
+}

@@ -1,0 +1,91 @@
+# Z Admin — super admin dashboard
+
+The web dashboard for running the Z platform: accounts, company pages, every kind of user content, reports, support,
+library, events, prices, announcements and the security audit log. It talks only to `z_building_backend`'s
+super-admin API (`/api/v1/admin/`, `backoffice/` in the backend), which refuses everyone who is not an active
+superuser.
+
+Built on the reply24-admin stack and design system (same shell, components and patterns), recoloured with Z's palette
+(green `#0C6B3E`, orange `#F08A1C`) and Arabic-first (RTL by default, English available).
+
+## Stack
+
+| | |
+|---|---|
+| Build | Vite 5 + React 18 + TypeScript 5.8 (strict) |
+| UI | Ant Design 6.1 (pinned) + Tailwind 3 for layout utilities; `src/styles/layout.css` is the shared design system, `src/styles/z.css` the Z additions |
+| Data | axios (`src/config/api.ts`: JWT bearer, single-flight refresh with rotating refresh tokens) + TanStack Query |
+| i18n | `src/localization/{ar,en}/<namespace>.json`, `useTranslation()` → `t('users.title')`; Arabic falls back to English, then the key |
+| Icons / dates / toasts | react-icons (Feather), dayjs, sonner |
+
+## Run
+
+```bash
+npm install
+cp .env.example .env          # VITE_API_PROXY_TARGET: local backend (default) or the production API
+npm run dev                   # http://localhost:5191
+npm run build                 # tsc -b && vite build → dist/
+npm run lint
+```
+
+The browser only calls `/api` on the dashboard's own origin; the Vite dev proxy (development), `vercel.json`
+rewrites (Vercel) or `nginx.conf` (Docker) forward it to the backend. The backend therefore needs no CORS entry for
+this app. Leave `VITE_API_URL` unset unless you deliberately call the API host directly.
+
+Sign in with a super admin account (email or mobile number + password). Create the first one on the backend:
+`python manage.py createsuperuser` (see the backend's DEPLOYMENT_GUIDE §12 for production). Further super admins
+can be created from **Users → Add user → Super admin**.
+
+## What each page does
+
+| Page | Backend | Notes |
+|---|---|---|
+| Overview | `GET admin/dashboard/` | Totals, what needs attention (open reports, unanswered support, library review, unverified companies), 30-day chart |
+| Users | `admin/users/` | Create (phone and/or email + password), edit every profile field, status, verified badge, phone verified (explicit only), super admin; set password and sign out everywhere (both end every session); delete = the app's own account deletion (deactivate + anonymize). Nobody can demote, deactivate or delete themselves |
+| Companies | `admin/companies/` | Create for an owner, edit (logo/cover upload, lists), verify, suspend/reactivate, team members |
+| Posts, Comments, Marketplace, Supply requests, Tenders, Jobs | `admin/<resource>/` | Moderation: filter, inspect, change status, hide (DELETE = the "removed" status, reversible), feature listings |
+| Reports | `admin/reports/` | Remove the reported content (closes every open report on it) or dismiss |
+| Support | `admin/tickets/` | Read, reply (the user gets an in-app notification), close / reopen |
+| Library | `admin/library/` + app `POST /library/` | Publish / reject (with a note to the uploader); uploads by a super admin are published at once |
+| Events, Prices, FAQ, Pages | `admin/<resource>/` | Full create / edit / delete; a price change records history and fires the users' price alerts |
+| Announcements | `admin/broadcasts/` | In-app notification to every active account (or individuals / company accounts); history |
+| Audit log | `admin/audit/` | Read-only trail of sign-ins, refusals, password and account changes and every dashboard action (`admin_action` + `meta.op`) |
+
+Every write is recorded server-side in the audit trail; the dashboard keeps no state of its own besides the session
+(localStorage `zAdminAccess` / `zAdminRefresh`), the language (`zAdminLang`) and the theme (`zAdminTheme`).
+
+## Deploy
+
+* **Vercel:** import the repository as a Vite project. `vercel.json` rewrites `/api/*` to
+  `https://z-building-backend.vercel.app/api/*` and every other path to `index.html`, and sets security headers.
+  No environment variables are needed.
+* **Docker:** `docker build -t z-admin . && docker run -p 8080:8080 z-admin` (nginx serves `dist/` and proxies `/api/`
+  to the production API — edit `nginx.conf` for another backend).
+
+Uploads go through the backend, so the backend's request size limit applies: on Vercel that is 4.5 MB per request
+(company logos and event pictures fit; large library files do not — see the backend's DEPLOYMENT_GUIDE §12).
+
+## Layout
+
+```
+src/
+├── App.tsx                 providers + routes
+├── config/                 api.ts (axios, refresh, error parsing), antdTheme.ts, queryClient.ts
+├── hooks/                  useAuth, useTranslation, useRTL, useThemeMode, useAdminList, useApiMutation,
+│                           useResource (makeAdminResource: list/detail/create/update/remove/actions),
+│                           resources.ts (one resource per admin endpoint, reference data, bilingual helpers)
+├── layout/                 AdminLayout, Sidebar, Header, navItems (menu)
+├── components/common/      PageHeader, FilterPills, ActionModal, QueryErrorAlert, RequireAuth, StatusTag,
+│                           EntityCells (person / company cells), FormFields (bilingual fields, image picker,
+│                           user / company pickers)
+├── components/charts/      TimeSeriesChart, BreakdownBars (dependency-free)
+├── pages/<Feature>/        one folder per page; Content/ModeratedPage.tsx is shared by the six content pages
+├── localization/{ar,en}/   one JSON file per namespace (same keys in both)
+├── types.ts                every API shape (mirrors backoffice/serializers.py)
+└── utils/                  format, formErrors (backend field_errors → form fields), exportCsv, initials
+```
+
+## Brand artwork
+
+Z has no logo file yet; `public/logo.svg` is a simple placeholder mark in the brand colours. Replace it (and the
+text logo in `Sidebar.tsx` / `Login.tsx`) when the artwork exists.

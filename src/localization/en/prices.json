@@ -1,0 +1,35 @@
+{
+  "title": "Prices",
+  "subtitle": "Material price indexes users follow",
+  "add": "Add index",
+  "editTitle": "Edit index",
+  "shown": "Shown",
+  "hidden": "Hidden",
+  "allGroups": "All groups",
+  "allSources": "All sources",
+  "searchPlaceholder": "Product or source",
+  "deleteConfirm": "Delete the index with its history and alerts?",
+  "columns": {
+    "product": "Product",
+    "group": "Group",
+    "price": "Price",
+    "source": "Source",
+    "updated": "Updated",
+    "shown": "Shown in app"
+  },
+  "fields": {
+    "product": "Product",
+    "spec": "Spec",
+    "currency": "Currency",
+    "position": "Order",
+    "unit": "Unit",
+    "sourceCompany": "Source page on Z",
+    "sourceName": "Source name",
+    "basis": "Price basis",
+    "location": "Location",
+    "marketCategory": "Market category",
+    "marketKeywords": "Market keywords"
+  },
+  "priceChangeNote": "Changing the price records a history point and sends price alerts to followers.",
+  "marketHint": "The market average is computed from listings in this category."
+}

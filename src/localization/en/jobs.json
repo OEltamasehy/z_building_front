@@ -1,0 +1,13 @@
+{
+  "title": "Jobs",
+  "subtitle": "Jobs posted by companies",
+  "searchPlaceholder": "Job title",
+  "columns": {
+    "job": "Job",
+    "company": "Company",
+    "type": "Type",
+    "applicants": "Applicants"
+  },
+  "experience": "Experience",
+  "salary": "Salary"
+}

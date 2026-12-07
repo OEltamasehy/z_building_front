@@ -1,0 +1,13 @@
+{
+  "title": "الوظائف",
+  "subtitle": "الوظائف المنشورة من الشركات",
+  "searchPlaceholder": "المسمى الوظيفي",
+  "columns": {
+    "job": "الوظيفة",
+    "company": "الشركة",
+    "type": "نوع الدوام",
+    "applicants": "المتقدمون"
+  },
+  "experience": "الخبرة",
+  "salary": "الراتب"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "المنشورات",
+  "subtitle": "منشورات الشبكة: مراجعة وإخفاء واستعادة",
+  "searchPlaceholder": "نص المنشور أو اسم الكاتب",
+  "allKinds": "كل الأنواع",
+  "columns": {
+    "author": "الناشر",
+    "company": "الشركة",
+    "kind": "النوع",
+    "text": "النص",
+    "engagement": "التفاعل"
+  },
+  "engagementValue": "{{likes}} إعجاب · {{comments}} تعليق · {{shares}} مشاركة",
+  "visibility": "الظهور",
+  "editedAt": "آخر تعديل"
+}

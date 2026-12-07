@@ -1,0 +1,28 @@
+{
+  "title": "الفعاليات",
+  "subtitle": "المعارض والمؤتمرات والورش التي يعرضها التطبيق",
+  "add": "إضافة فعالية",
+  "editTitle": "تعديل الفعالية",
+  "allKinds": "كل الأنواع",
+  "searchPlaceholder": "العنوان أو المكان",
+  "online": "أونلاين",
+  "columns": {
+    "event": "الفعالية",
+    "kind": "النوع",
+    "starts": "تبدأ",
+    "ends": "تنتهي",
+    "attendees": "الحضور"
+  },
+  "fields": {
+    "title": "العنوان",
+    "when": "الموعد",
+    "venue": "المكان",
+    "url": "رابط التسجيل",
+    "organizer": "المنظم",
+    "organizerCompany": "صفحة المنظم على زِد",
+    "description": "الوصف",
+    "tags": "وسوم",
+    "image": "الصورة"
+  },
+  "organizerCompanyHint": "اختياري: يربط الفعالية بصفحة شركة."
+}

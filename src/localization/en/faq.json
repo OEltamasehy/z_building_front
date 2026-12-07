@@ -1,0 +1,13 @@
+{
+  "title": "FAQ",
+  "subtitle": "Help-center questions in the app",
+  "add": "Add question",
+  "editTitle": "Edit question",
+  "answer": "Answer",
+  "position": "Order",
+  "columns": {
+    "question": "Question",
+    "category": "Category",
+    "shown": "Shown"
+  }
+}

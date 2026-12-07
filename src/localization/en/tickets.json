@@ -1,0 +1,24 @@
+{
+  "title": "Support",
+  "subtitle": "Users' messages from the app — replies reach them as a notification",
+  "allKinds": "All kinds",
+  "searchPlaceholder": "Subject, message or user",
+  "columns": {
+    "subject": "Subject",
+    "kind": "Kind",
+    "user": "User"
+  },
+  "reply": "Reply",
+  "close": "Close",
+  "reopen": "Reopen",
+  "device": "Device",
+  "attachment": "Attachment",
+  "openAttachment": "Open attachment",
+  "message": "Message",
+  "repliedAt": "Replied on {{date}}",
+  "yourReply": "Your reply",
+  "replyHint": "The user gets an in-app notification.",
+  "sendReply": "Send reply",
+  "updateReply": "Update reply",
+  "replied": "Reply sent."
+}

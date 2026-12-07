@@ -1,0 +1,11 @@
+{
+  "arabic": "Arabic",
+  "english": "English",
+  "oneLanguageRequired": "Fill in at least the Arabic or the English text.",
+  "chooseImage": "Choose image",
+  "replaceImage": "Replace image",
+  "searchPerson": "Search by name, number or email",
+  "required": "Required",
+  "commaList": "Separate items with commas",
+  "searchCompany": "Search by company name"
+}

@@ -1,0 +1,9 @@
+{
+  "logout": "Sign out",
+  "superAdmin": "Super admin",
+  "expandSidebar": "Expand sidebar",
+  "collapseSidebar": "Collapse sidebar",
+  "quickSearchPlaceholder": "Jump to a page…",
+  "lightMode": "Light mode",
+  "darkMode": "Dark mode"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Reports",
+  "subtitle": "What users reported: remove the content or dismiss",
+  "allTypes": "All types",
+  "allReasons": "All reasons",
+  "empty": "No reports here 🎉",
+  "columns": {
+    "target": "Content",
+    "reason": "Reason",
+    "count": "Reports",
+    "reporter": "Reporter",
+    "reviewed": "Reviewed by"
+  },
+  "targetGone": "No longer exists",
+  "removeContent": "Remove content",
+  "dismiss": "Dismiss",
+  "removeConfirm": "Remove the content and close all its reports?",
+  "removeHint": "It disappears from the app (companies are suspended).",
+  "removeNoTarget": "People and messages are not removed here: only the reports close. Deactivate the account from Users if needed.",
+  "contentRemoved": "Content removed, reports closed.",
+  "dismissed": "Report dismissed."
+}

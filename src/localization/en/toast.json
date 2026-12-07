@@ -1,0 +1,11 @@
+{
+  "created": "Created.",
+  "saved": "Saved.",
+  "deleted": "Deleted.",
+  "removed": "Removed.",
+  "done": "Done.",
+  "createFailed": "Could not create.",
+  "saveFailed": "Could not save.",
+  "deleteFailed": "Could not delete.",
+  "actionFailed": "The action failed."
+}

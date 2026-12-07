@@ -1,0 +1,24 @@
+{
+  "title": "السوق",
+  "subtitle": "إعلانات البيع والإيجار والفائض: مراجعة وتمييز",
+  "searchPlaceholder": "عنوان الإعلان",
+  "allCategories": "كل الأقسام",
+  "featuredFilter": "التمييز",
+  "featuredOnly": "المميزة فقط",
+  "notFeatured": "غير المميزة",
+  "featured": "إعلان مميز",
+  "day": "يوم",
+  "columns": {
+    "listing": "الإعلان",
+    "seller": "البائع",
+    "price": "السعر",
+    "activity": "النشاط"
+  },
+  "activityValue": "{{views}} مشاهدة · {{offers}} عرض · {{saves}} حفظ",
+  "createdBy": "أضافه",
+  "category": "القسم",
+  "condition": "الحالة",
+  "type": "النوع",
+  "quantity": "الكمية",
+  "description": "الوصف"
+}

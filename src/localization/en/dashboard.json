@@ -1,0 +1,30 @@
+{
+  "greeting": "Welcome, {{name}}",
+  "subtitle": "What is happening on Z right now",
+  "users": "Users",
+  "activeUsers": "{{count}} active",
+  "companies": "Companies",
+  "verifiedCompanies": "{{count}} verified",
+  "listings": "Marketplace listings",
+  "activeListings": "Live now",
+  "requests": "Supply requests",
+  "openRequests": "Taking offers",
+  "attention": "Needs your attention",
+  "openReports": "Open reports",
+  "openTickets": "Unanswered support",
+  "pendingLibrary": "Library items to review",
+  "unverifiedCompanies": "Unverified companies",
+  "last30Days": "Last 30 days",
+  "series": {
+    "signups": "Signups",
+    "posts": "Posts",
+    "listings": "Listings",
+    "requests": "Requests"
+  },
+  "moreTotals": "More totals",
+  "onlineNow": "Online now",
+  "posts": "Published posts",
+  "tenders": "Published tenders",
+  "jobs": "Open jobs",
+  "events": "Upcoming events"
+}

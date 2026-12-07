@@ -1,0 +1,109 @@
+{
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "pending_verification": "Awaiting phone check",
+    "suspended": "Suspended",
+    "published": "Published",
+    "removed": "Removed",
+    "open": "Open",
+    "closed": "Closed",
+    "awarded": "Awarded",
+    "sold": "Sold",
+    "archived": "Archived",
+    "cancelled": "Cancelled",
+    "draft": "Draft",
+    "pending": "Pending review",
+    "rejected": "Rejected",
+    "answered": "Answered",
+    "actioned": "Actioned",
+    "dismissed": "Dismissed"
+  },
+  "orgKind": {
+    "developer": "Developer",
+    "contractor": "Contractor",
+    "subcontractor": "Subcontractor",
+    "factory": "Factory",
+    "supplier": "Supplier",
+    "consultant": "Consultant"
+  },
+  "accountType": {
+    "individual": "Individual",
+    "company": "Company"
+  },
+  "postKind": {
+    "general": "Post",
+    "projectUpdate": "Project update",
+    "product": "Product",
+    "request": "Supply request",
+    "offer": "Availability",
+    "article": "Article",
+    "tender": "Tender"
+  },
+  "visibility": {
+    "public": "Everyone",
+    "network": "Connections"
+  },
+  "listingType": {
+    "sale": "Sale",
+    "rent": "Rent"
+  },
+  "eventKind": {
+    "expo": "Expo",
+    "conference": "Conference",
+    "workshop": "Workshop",
+    "webinar": "Webinar",
+    "site_tour": "Site tour"
+  },
+  "priceSource": {
+    "official": "Official",
+    "distributor": "Distributor",
+    "market": "Market"
+  },
+  "section": {
+    "library": "Engineering library",
+    "bim": "BIM resources"
+  },
+  "reason": {
+    "spam": "Spam or fraud",
+    "misleading": "Misleading",
+    "offensive": "Offensive",
+    "other": "Other"
+  },
+  "targetType": {
+    "post": "Post",
+    "comment": "Comment",
+    "person": "Person",
+    "company": "Company",
+    "listing": "Listing",
+    "request": "Supply request",
+    "tender": "Tender",
+    "job": "Job",
+    "message": "Message",
+    "library": "Library item"
+  },
+  "ticketKind": {
+    "contact": "Contact",
+    "problem": "Problem",
+    "feedback": "Feedback",
+    "account": "Account"
+  },
+  "role": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "member": "Member"
+  },
+  "audience": {
+    "all": "Everyone",
+    "individuals": "Individuals",
+    "companies": "Company accounts"
+  },
+  "employmentType": {
+    "full_time": "Full-time",
+    "part_time": "Part-time",
+    "hybrid": "Hybrid",
+    "remote": "Remote",
+    "project": "Project-based",
+    "internship": "Internship"
+  }
+}

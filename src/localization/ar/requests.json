@@ -1,0 +1,14 @@
+{
+  "title": "طلبات التوريد",
+  "subtitle": "طلبات المواد وعروض الموردين",
+  "searchPlaceholder": "عنوان الطلب",
+  "columns": {
+    "request": "الطلب",
+    "requester": "صاحب الطلب",
+    "quantity": "الكمية",
+    "closes": "يُغلق",
+    "offers": "العروض"
+  },
+  "postedBy": "نشره",
+  "needBy": "مطلوب قبل"
+}

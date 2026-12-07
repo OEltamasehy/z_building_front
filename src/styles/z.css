@@ -1,0 +1,121 @@
+/* Z-specific additions on top of layout.css (the shared admin design system). */
+
+/* Text logo — Z has no brand artwork yet (see README); the mark is public/logo.svg. */
+.z-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.z-logo__mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.z-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.z-logo__name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--admin-text);
+  letter-spacing: -0.01em;
+}
+
+.z-logo__tagline {
+  font-size: 11px;
+  color: var(--admin-text-secondary);
+}
+
+.z-avatar {
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.z-thumb {
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--admin-border);
+}
+
+.z-cell-text {
+  max-width: 360px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.z-muted-box {
+  background: var(--admin-surface-2);
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.z-json {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  direction: ltr;
+  text-align: left;
+}
+
+.z-attention-link {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.z-attention-link:hover {
+  transform: translateY(-2px);
+}
+
+/* ── Charts (TimeSeriesChart; styles from reply24-admin's resellers.css) ── */
+:root {
+  --z-chart-1: #0C6B3E;
+  --z-chart-2: #F08A1C;
+  --z-chart-3: #4a74b8;
+  --z-chart-4: #D7262F;
+}
+
+.dark {
+  --z-chart-1: #2FBF71;
+  --z-chart-2: #f5a24a;
+  --z-chart-3: #6b93d6;
+  --z-chart-4: #f04a52;
+}
+
+.z-chart-body { padding: 12px 16px 16px; min-height: 290px; }
+.rs-chart { position: relative; }
+.rs-chart__legend { display: flex; gap: 16px; flex-wrap: wrap; padding: 0 0 10px 52px; font-size: 12px; color: var(--admin-text-secondary); }
+.rs-chart__legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.rs-chart__swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
+.rs-chart__plot { position: relative; width: 100%; }
+.rs-chart__grid { stroke: var(--admin-border); stroke-width: 1; }
+.rs-chart__axis { fill: var(--admin-text-tertiary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.rs-chart__hover-band { fill: var(--admin-surface-2); opacity: 0.8; }
+.rs-chart__marker { stroke: var(--admin-surface); stroke-width: 2; }
+.rs-chart__tooltip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  min-width: 170px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--admin-shadow-md);
+  pointer-events: none;
+  z-index: 3;
+  font-size: 12px;
+}
+.rs-chart__tooltip-title { font-weight: 700; color: var(--admin-text); margin-bottom: 6px; }
+.rs-chart__tooltip-row { display: flex; align-items: center; gap: 8px; }
+.rs-chart__tooltip-label { color: var(--admin-text-secondary); flex: 1; }
+.rs-chart__tooltip-value { font-weight: 650; color: var(--admin-text); font-variant-numeric: tabular-nums; }
