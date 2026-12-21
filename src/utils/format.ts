@@ -14,6 +14,13 @@ export function formatDate(value: string | null | undefined): string {
   return value ? dayjs(value).format('YYYY-MM-DD') : '—';
 }
 
+/** "21 December 2026" / "٢١ ديسمبر ٢٠٢٦" — for public pages, where an ISO date reads too technical. */
+export function formatLongDate(value: string | null | undefined, language: 'ar' | 'en'): string {
+  if (!value) return '';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat(language === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'long' }).format(date);
+}
+
 export function formatNumber(value: number | null | undefined): string {
   return value == null ? '—' : value.toLocaleString();
 }

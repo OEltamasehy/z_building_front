@@ -12,5 +12,6 @@
   },
   "slugHint": "How the app opens the page, e.g. terms or privacy.",
   "slugRule": "Lowercase letters, digits and dashes only.",
-  "slugWarning": "Changing the slug breaks links to it in the app."
+  "slugWarning": "Changing the slug breaks links to it in the app.",
+  "openPublic": "Open the public page (no sign-in needed)"
 }

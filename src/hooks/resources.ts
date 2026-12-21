@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import api from '@/config/api';
+import api, { isNotFoundError } from '@/config/api';
 import { makeAdminResource } from '@/hooks/useResource';
 import { useTranslation } from '@/hooks/useTranslation';
 import type {
@@ -20,6 +20,7 @@ import type {
   DashboardData,
   FaqItem,
   PriceIndex,
+  PublicPage,
   ReferenceData,
   SupportTicket,
   UserWrite,
@@ -58,6 +59,18 @@ export function useReference() {
     queryKey: ['reference'],
     queryFn: async () => (await api.get<ReferenceData>('/api/v1/reference/')).data,
     staleTime: 1000 * 60 * 60,
+  });
+}
+
+/**
+ * A page as the app reads it (`/api/v1/pages/<slug>/`, public, both languages): what the public /terms and
+ * /privacy screens show. A 404 means the page doesn't exist yet: not worth a retry.
+ */
+export function usePublicPage(slug: string) {
+  return useQuery({
+    queryKey: ['public-page', slug],
+    queryFn: async () => (await api.get<PublicPage>(`/api/v1/pages/${slug}/`)).data,
+    retry: (failures, error) => !isNotFoundError(error) && failures < 1,
   });
 }
 

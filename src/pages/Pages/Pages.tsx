@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Table, Button, Space, Popconfirm, Modal, Form, Input, Tooltip, Alert } from 'antd';
-import { FiFile, FiPlus, FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { FiFile, FiPlus, FiEdit2, FiTrash2, FiExternalLink } from 'react-icons/fi';
 import { pagesApi, useBiField } from '@/hooks/resources';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -8,6 +8,7 @@ import { QueryErrorAlert } from '@/components/common/QueryErrorAlert';
 import { applyFormErrors } from '@/utils/formErrors';
 import { formatDateTime } from '@/utils/format';
 import type { ContentPage } from '@/types';
+import { isLegalSlug } from '@/pages/Legal/slugs';
 
 const FIELDS = ['slug', 'title_ar', 'title_en', 'body_ar', 'body_en'] as const;
 
@@ -48,6 +49,11 @@ const Pages: React.FC = () => {
               key: 'actions',
               render: (_, p) => (
                 <Space>
+                  {isLegalSlug(p.slug) && (
+                    <Tooltip title={t('pages.openPublic')}>
+                      <Button size="small" icon={<FiExternalLink />} href={`/${p.slug}`} target="_blank" rel="noopener noreferrer" />
+                    </Tooltip>
+                  )}
                   <Tooltip title={t('common.edit')}>
                     <Button size="small" icon={<FiEdit2 />} onClick={() => setTarget(p)} />
                   </Tooltip>

@@ -404,6 +404,77 @@
 .z-login__tile-text { margin-top: 2px; font-size: 12.5px; color: rgba(255, 255, 255, 0.75); line-height: 1.5; }
 @media (max-height: 760px) { .z-login__headline h2 { margin-top: 20px; font-size: 26px; } .z-login__tiles { display: none; } }
 
+/* ── Public legal pages (/terms, /privacy) ────────────────────────────────── */
+/* No sign-in: the app's terms and privacy policy for the store listings and anyone with the link. A reading column:
+   the Z lockup in a frosted bar, the home hero's mint card with the title, pill tabs, the text in one white card. */
+.z-legal { min-height: 100vh; display: flex; flex-direction: column; background: var(--z-bg); }
+.z-legal__bar {
+  position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--z-border);
+  background: color-mix(in srgb, var(--z-surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+.z-legal__bar-inner, .z-legal__main { width: 100%; max-width: 920px; margin: 0 auto; padding-inline: 24px; }
+.z-legal__bar-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.z-legal__tools { display: flex; align-items: center; gap: 8px; }
+.z-legal__main { flex: 1; display: flex; flex-direction: column; gap: 18px; padding-block: 28px 40px; }
+
+.z-legal__hero {
+  position: relative; overflow: hidden; border-radius: 22px; padding: 34px 36px;
+  background: var(--z-hero-bg); border: 1px solid var(--z-border-soft); box-shadow: var(--z-shadow-sm);
+}
+.z-legal__hero-mark { position: absolute; top: 50%; inset-inline-end: 36px; transform: translateY(-50%); opacity: 0.12; pointer-events: none; }
+.z-legal__hero-body { position: relative; max-width: 600px; }
+.z-legal__title { margin: 14px 0 6px; font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--z-hero-title); }
+.z-legal__updated { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: var(--z-muted); }
+
+.z-legal__tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+.z-legal__tabs .admin-pill { text-decoration: none; }
+
+.z-legal__card {
+  background: var(--z-surface); border: 1px solid var(--z-border-soft); border-radius: var(--z-radius-lg);
+  box-shadow: var(--z-shadow-sm); padding: 36px 40px;
+}
+.z-legal__body { font-size: 16px; line-height: 1.95; color: var(--z-text); }
+/* The editor is a plain textarea: blank lines split paragraphs, single line breaks are kept (numbered lists). */
+.z-legal__body p { margin: 0 0 1.15em; white-space: pre-line; overflow-wrap: anywhere; }
+.z-legal__body p:last-child { margin-bottom: 0; }
+/* A section (title line + text): the title as a heading with the brand bar at its start edge. */
+.z-legal__body section { margin-top: 2em; }
+.z-legal__body > section:first-child { margin-top: 0; }
+.z-legal__body h2 {
+  position: relative; margin: 0 0 0.45em; padding-inline-start: 14px; font-size: 18px; font-weight: 700; line-height: 1.5;
+  color: var(--z-text);
+}
+.z-legal__body h2::before {
+  content: ''; position: absolute; inset-inline-start: 0; top: 0.3em; bottom: 0.3em; width: 4px; border-radius: 4px;
+  background: var(--z-primary);
+}
+.dark .z-legal__body h2::before { background: var(--z-brand); }
+.z-legal__body a { color: var(--z-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.dark .z-legal__body a { color: var(--z-brand); }
+
+.z-legal__state { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 32px 12px; text-align: center; }
+.z-legal__state-title { margin-top: 10px; font-size: 17px; font-weight: 700; color: var(--z-text); }
+.z-legal__state-text { margin-bottom: 10px; font-size: 14px; color: var(--z-muted); }
+
+.z-legal__footer { padding: 2px 4px 0; font-size: 13px; color: var(--z-muted); text-align: center; }
+
+@media (max-width: 640px) {
+  .z-legal__bar-inner, .z-legal__main { padding-inline: 14px; }
+  .z-legal__main { padding-block: 18px 32px; }
+  .z-legal__hero { padding: 24px 22px; }
+  .z-legal__hero-mark { display: none; }
+  .z-legal__title { font-size: 25px; }
+  .z-legal__card { padding: 24px 20px; }
+  .z-legal__body { font-size: 15px; }
+}
+@media print {
+  .z-legal__bar, .z-legal__tabs { display: none; }
+  .z-legal, .z-legal__hero, .z-legal__card { background: none; border: none; box-shadow: none; }
+  .z-legal__hero, .z-legal__card { padding: 0; }
+  .z-legal__hero-mark { display: none; }
+}
+
 /* ── Ant Design surfaces ──────────────────────────────────────────────────── */
 .admin-card .ant-table-wrapper .ant-table,
 .admin-section-card .ant-table-wrapper .ant-table { background: transparent; }

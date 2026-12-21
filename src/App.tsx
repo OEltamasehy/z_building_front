@@ -25,6 +25,8 @@ import Broadcasts from '@/pages/Broadcasts/Broadcasts';
 import Faq from '@/pages/Faq/Faq';
 import Pages from '@/pages/Pages/Pages';
 import AuditLog from '@/pages/Audit/AuditLog';
+import LegalPage from '@/pages/Legal/LegalPage';
+import { LEGAL_SLUGS } from '@/pages/Legal/slugs';
 
 function AppRoutes() {
   const { isDark } = useThemeMode();
@@ -37,6 +39,10 @@ function AppRoutes() {
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={<Login />} />
+            {/* Public, no sign-in: the terms and privacy policy (the link for the store listings). */}
+            {LEGAL_SLUGS.map((slug) => (
+              <Route key={slug} path={`/${slug}`} element={<LegalPage key={slug} slug={slug} />} />
+            ))}
             <Route
               element={
                 <RequireAuth>

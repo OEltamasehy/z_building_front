@@ -344,6 +344,14 @@ export interface ContentPage {
   updated_at: string;
 }
 
+/** `GET /api/v1/pages/<slug>/` — the public read of a page (no sign-in), each text as `{ar, en}`. */
+export interface PublicPage {
+  slug: string;
+  title: Bi;
+  body: Bi;
+  updated_at: string;
+}
+
 export type PriceSource = 'official' | 'distributor' | 'market';
 
 export interface PriceIndex {

@@ -54,6 +54,15 @@ can be created from **Users → Add user → Super admin**.
 | Announcements | `admin/broadcasts/` | In-app notification to every active account (or individuals / company accounts); history |
 | Audit log | `admin/audit/` | Read-only trail of sign-ins, refusals, password and account changes and every dashboard action (`admin_action` + `meta.op`) |
 
+### Public pages (no sign-in)
+
+`/terms` and `/privacy` show the app's terms and privacy policy to anyone with the link, on the dashboard's own
+domain. They read the public `GET /api/v1/pages/{terms|privacy}/` (the same pages the app opens, edited in **Pages**,
+whose rows have a link to them), in Arabic by default; `?lang=en` opens them in English, and switching the language
+keeps the link in step. Use them as the privacy policy URL in the App Store and Google Play listings, e.g.
+`https://<dashboard host>/privacy?lang=en`. Like every path here they are sent with `noindex`, so search engines don't
+list them; the store reviewers only need the link to open.
+
 Every write is recorded server-side in the audit trail; the dashboard keeps no state of its own besides the session
 (localStorage `zAdminAccess` / `zAdminRefresh`), the language (`zAdminLang`) and the theme (`zAdminTheme`).
 
@@ -82,7 +91,8 @@ src/
 │                           EntityCells (person / company cells), FormFields (bilingual fields, image picker,
 │                           user / company pickers)
 ├── components/charts/      TimeSeriesChart, BreakdownBars (dependency-free)
-├── pages/<Feature>/        one folder per page; Content/ModeratedPage.tsx is shared by the six content pages
+├── pages/<Feature>/        one folder per page; Content/ModeratedPage.tsx is shared by the six content pages;
+│                           Legal/ holds the public /terms and /privacy pages (outside the sign-in)
 ├── localization/{ar,en}/   one JSON file per namespace (same keys in both)
 ├── types.ts                every API shape (mirrors backoffice/serializers.py)
 └── utils/                  format, formErrors (backend field_errors → form fields), exportCsv, initials

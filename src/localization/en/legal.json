@@ -1,0 +1,13 @@
+{
+  "terms": "Terms & conditions",
+  "privacy": "Privacy policy",
+  "eyebrow": "Z · Legal information",
+  "nav": "Legal pages",
+  "updated": "Last updated {{date}}",
+  "emptyTitle": "No content yet",
+  "emptyText": "This page hasn’t been published yet.",
+  "loadFailed": "The page couldn’t be loaded",
+  "loadFailedText": "Check your connection and try again.",
+  "retry": "Try again",
+  "rights": "All rights reserved."
+}
